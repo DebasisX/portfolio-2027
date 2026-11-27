@@ -2,8 +2,6 @@
 
 Futuristic personal portfolio engineered for **Debasis Sikdar (`@DebasisX`)** — **C++ Performance Engineer (AI Runtime)** at Ziroh Labs, bare-metal Linux/x86 systems tinkerer, and full-stack software developer.
 
-Structural architecture takes inspiration from [tim-gesemann.dev](https://www.tim-gesemann.dev/) (8-column architectural grid, fixed left social rail with vertical stem & scroll back-to-top, horizontal fill-wipe CTAs, blueprint scroll-drawn SVG experience timeline, and live-counter contact form) reimagined into a **Cyber-Silicon + AI Runtime Workbench**.
-
 ## Key Highlights
 
 - **3-Pillar Interactive Silicon Identity Console**: Switch dynamically between `01. AI Innovator`, `02. Systems Tinkerer`, and `03. Software Dev`—updating the live instruction bus, register dump, accent telemetry, and background canvas field.
