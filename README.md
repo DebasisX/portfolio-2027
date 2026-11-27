@@ -30,3 +30,6 @@ Then open `http://localhost:3000` in your browser.
 ```powershell
 npx vercel --prod
 ```
+
+## Currently hosted here: 
+https://debasis-sikdar.vercel.app/
