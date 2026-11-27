@@ -7,7 +7,7 @@ export const PROFILE = {
   location: "Bangalore & Kolkata, India",
   email: "debasis.sikder123@gmail.com",
   avatar: "https://avatars.githubusercontent.com/u/115938061?v=4",
-  resumeUrl: "./assets/Debasis_Sikdar_Resume.pdf",
+  resumeUrl: "./resume.html",
   links: {
     github: "https://github.com/DebasisX",
     linkedin: "https://www.linkedin.com/in/debasis-sikdar-4a197b25a/",

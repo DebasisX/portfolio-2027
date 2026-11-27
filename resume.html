@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Debasis Sikdar — Resume (C++ Performance Engineer · AI Runtime)</title>
+    <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --ink: #111827;
+        --muted: #374151;
+        --crimson: #8b1e24;
+        --rule: #9ca3af;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        background: #090d16;
+        color: var(--ink);
+        font-family: "Newsreader", Georgia, "Times New Roman", serif;
+        padding: 4.5rem 1rem 3rem;
+        line-height: 1.38;
+      }
+      .toolbar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 54px;
+        background: rgba(9, 13, 22, 0.92);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 1.5rem;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.76rem;
+        z-index: 20;
+      }
+      .toolbar a,
+      .toolbar button {
+        color: #f1f5f9;
+        text-decoration: none;
+        background: rgba(0, 240, 255, 0.12);
+        border: 1px solid rgba(0, 240, 255, 0.4);
+        padding: 6px 14px;
+        border-radius: 4px;
+        cursor: pointer;
+        font-family: inherit;
+        font-size: inherit;
+      }
+      .toolbar a:hover,
+      .toolbar button:hover {
+        background: #00f0ff;
+        color: #060911;
+      }
+      .sheet {
+        max-width: 820px;
+        margin: 0 auto;
+        background: #ffffff;
+        padding: 38px 46px;
+        box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+        border-radius: 3px;
+      }
+      header {
+        text-align: center;
+        margin-bottom: 12px;
+      }
+      h1 {
+        font-size: 2rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        color: #000;
+      }
+      .subtitle {
+        font-size: 1.05rem;
+        font-weight: 600;
+        margin: 2px 0 5px;
+      }
+      .contact-row {
+        font-size: 0.88rem;
+        color: var(--muted);
+      }
+      .contact-row a {
+        color: #111827;
+        text-decoration: underline;
+      }
+      section {
+        margin-top: 11px;
+      }
+      h2 {
+        font-family: "Inter", sans-serif;
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--crimson);
+        border-bottom: 1px solid var(--rule);
+        padding-bottom: 2px;
+        margin-bottom: 6px;
+      }
+      .skills-block p {
+        font-size: 0.92rem;
+        margin-bottom: 3px;
+      }
+      .entry {
+        margin-bottom: 8px;
+      }
+      .entry-head {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.96rem;
+        font-weight: 700;
+      }
+      .entry-sub {
+        display: flex;
+        justify-content: space-between;
+        font-style: italic;
+        font-size: 0.9rem;
+        color: var(--muted);
+        margin-bottom: 3px;
+      }
+      ul {
+        padding-left: 18px;
+      }
+      li {
+        font-size: 0.91rem;
+        margin-bottom: 2.5px;
+      }
+      .cert-row {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.91rem;
+        margin-bottom: 2.5px;
+      }
+      @media print {
+        body {
+          background: #fff;
+          padding: 0;
+        }
+        .toolbar {
+          display: none;
+        }
+        .sheet {
+          box-shadow: none;
+          max-width: 100%;
+          padding: 18px 24px;
+        }
+      }
+      @media (max-width: 640px) {
+        .sheet {
+          padding: 22px 18px;
+        }
+        .entry-head,
+        .entry-sub,
+        .cert-row {
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="toolbar">
+      <a href="./index.html">← BACK TO PORTFOLIO</a>
+      <button type="button" onclick="window.print()">PRINT / SAVE AS PDF</button>
+    </div>
+
+    <article class="sheet">
+      <header>
+        <h1>DEBASIS SIKDAR</h1>
+        <div class="subtitle">C++ Performance Engineer (AI Runtime)</div>
+        <div class="contact-row">
+          <a href="https://github.com/DebasisX" target="_blank" rel="noopener">github.com/DebasisX</a>
+          &nbsp;|&nbsp;
+          <a href="https://www.linkedin.com/in/debasis-sikdar-4a197b25a/" target="_blank" rel="noopener">
+            linkedin.com/in/debasis-sikdar-4a197b25a
+          </a>
+          &nbsp;|&nbsp;
+          <a href="https://leetcode.com/u/IncinerateX" target="_blank" rel="noopener">
+            leetcode.com/u/IncinerateX
+          </a>
+        </div>
+        <div class="contact-row">
+          Bangalore, India 560083 &nbsp;|&nbsp;
+          <a href="mailto:debasis.sikder123@gmail.com">debasis.sikder123@gmail.com</a>
+        </div>
+      </header>
+
+      <section class="skills-block">
+        <h2>Technical Skills</h2>
+        <p><strong>Languages:</strong> C++, C, x86 Assembly, Python, Java, SQL</p>
+        <p>
+          <strong>Performance Engineering:</strong> AVX2, AMX, SIMD intrinsics, GEMM kernels, OpenMP,
+          NUMA-aware parallelization, cache blocking and tiling, memory alignment, prefetching, loop
+          unrolling, register blocking, thread affinity, Intel ICX compiler
+        </p>
+        <p>
+          <strong>AI / ML:</strong> KAI runtime, AI model architectures, PyTorch, TensorFlow, Scikit-learn,
+          XGBoost, NLTK, FAISS, RAG
+        </p>
+        <p>
+          <strong>Systems and Tools:</strong> Linux, Linux kernel drivers, multithreading, Git, Docker,
+          CI/CD, system design
+        </p>
+        <p>
+          <strong>Web and Data:</strong> Django, Flask, REST APIs, React.js, MongoDB, MySQL, Redis,
+          WebSockets, HTML/CSS, Bootstrap
+        </p>
+      </section>
+
+      <section>
+        <h2>Experience</h2>
+        <div class="entry">
+          <div class="entry-head">
+            <span>Ziroh Labs</span>
+            <span>Aug 2025 – Present</span>
+          </div>
+          <div class="entry-sub">
+            <span>C++ Developer (AI Runtime Optimization)</span>
+            <span>Bangalore, India</span>
+          </div>
+          <ul>
+            <li>
+              Engineered AVX2, AMX, and SIMD GEMM kernels with Intel intrinsics and integrated them into the
+              KAI runtime, improving inference speed by 34+ tokens/sec.
+            </li>
+            <li>
+              Implemented 15+ AI model architectures from scratch in CPU-optimized C++, including the Google
+              Gemma series, Apple OpenELM, Qwen3, and the Microsoft Phi series.
+            </li>
+            <li>
+              Applied memory alignment, prefetching, loop unrolling, and register blocking for a 4x boost
+              with the ICX compiler.
+            </li>
+            <li>
+              Optimized OpenMP execution using dynamic scheduling, cache-blocked tiling, and thread affinity
+              management.
+            </li>
+            <li>
+              Developed NUMA-aware parallelization strategies and cache blocking for server-class CPUs,
+              keeping data local to each NUMA node to reduce cross-node memory traffic.
+            </li>
+            <li>
+              Co-designed the KAI runtime interface with IIT researchers to support performance and
+              experimentation.
+            </li>
+          </ul>
+        </div>
+
+        <div class="entry">
+          <div class="entry-head">
+            <span>B2S Platform</span>
+            <span>May 2025 – July 2026</span>
+          </div>
+          <div class="entry-sub">
+            <span>Founder &amp; Full-Stack Developer</span>
+            <span>Kolkata, India</span>
+          </div>
+          <ul>
+            <li>
+              Architected an end-to-end SaaS platform (18k+ LOC) linking manufacturers and retailers with
+              real-time inventory management and AI-powered analytics (Django REST APIs, React.js, MongoDB;
+              Vercel with CI/CD).
+            </li>
+            <li>
+              Implemented Redis caching, a WebSocket chat system, and an ML dashboard (XGBoost, NLTK,
+              recommendation systems), increasing client sales by 35% and profits by 40% in the logistics
+              market.
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section>
+        <h2>Projects</h2>
+        <ul>
+          <li>
+            <strong>Custom High-Performance Data Structures</strong> <em>(C, x86 Assembly, AVX2)</em>:
+            Engineered a vector implementation with x86 intrinsics, achieving a 300% performance gain over
+            C++ STL and a 4x boost with AVX2; also built a generic graph algorithms library (DFS, cycle
+            detection, Dijkstra).
+          </li>
+          <li>
+            <strong>Linux USB Driver</strong> <em>(C, Linux kernel, multithreading)</em>: Implemented a
+            production-grade USB driver with a multithreaded producer-consumer design, interrupt handling,
+            and DMA transfers; improved CPU utilization by 25% under high throughput and sustained 232.5 MB/s
+            in benchmarks.
+          </li>
+          <li>
+            <strong>Hyperspace Classification Algorithm</strong> <em>(Python, NumPy, Scikit-learn)</em>:
+            Developed an adaptive classifier with O(n log n) feature-space partitioning, 10% faster than k-NN
+            at 99.4% accuracy; 71.6% accuracy on 50-feature data versus SVM's 79.2% with 50x faster
+            inference.
+          </li>
+          <li>
+            <strong>Offlet</strong> <em>(Python, Flask, Cryptography)</em>: Designed an offline digital
+            transaction system using dual-signature HMAC tokens with QR transfer, online redemption, expiry,
+            receiver binding, and double-spend prevention.
+          </li>
+          <li>
+            <strong>KIIT Intelligent Response Assistant</strong> <em>(Flask, Ollama, Docker)</em>: Built a
+            RAG chatbot (FAISS, Mistral-7B via Ollama) for 24/7 academic/admin support with OTP verification
+            and CSRF protection; automated edge-case testing cut downtime by 15%.
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Education</h2>
+        <div class="entry">
+          <div class="entry-head">
+            <span>Kalinga Institute of Industrial Technology (KIIT)</span>
+            <span>Aug 2022 – Sep 2026</span>
+          </div>
+          <div class="entry-sub">
+            <span>B.Tech in Computer Science &amp; Engineering | CGPA: 8.38/10</span>
+            <span>Bhubaneswar, Odisha</span>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Achievements</h2>
+        <ul>
+          <li><strong>CodeKaze 2024:</strong> AIR 650 among 200,000+ participants (top 0.3%).</li>
+          <li>
+            <strong>Hack-a-Bot 2024:</strong> 3rd place for an AI-based resume ranker built with UiPath,
+            using precision-recall optimization.
+          </li>
+          <li>
+            <strong>LeetCode:</strong> Global ranks of 2330 (weekly contest) and 3668 (bi-weekly contest).
+          </li>
+          <li>
+            <strong>KIIT University Entrance Exam:</strong> AIR 1644 (top 1.6%) among 100,000+ applicants.
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Certifications</h2>
+        <div class="cert-row">
+          <span>• <strong>CS50x: Introduction to Computer Science</strong></span>
+          <span>Harvard | 100%, 20 projects</span>
+        </div>
+        <div class="cert-row">
+          <span>• <strong>CS50AI: Introduction to Artificial Intelligence</strong></span>
+          <span>Harvard | 92.5%, 10 projects</span>
+        </div>
+        <div class="cert-row">
+          <span>• <strong>IBM DevOps and Software Engineering Professional Certificate</strong></span>
+          <span>IBM</span>
+        </div>
+      </section>
+    </article>
+  </body>
+</html>
