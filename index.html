@@ -1,0 +1,694 @@
+<!doctype html>
+<html lang="en" data-theme="cyber">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Debasis Sikdar — C++ AI Runtime Engineer · Systems Tinkerer · Software Developer</title>
+    <meta
+      name="description"
+      content="Portfolio of Debasis Sikdar (DebasisX) — C++ Performance Engineer (AI Runtime) at Ziroh Labs, low-level Linux/x86 systems tinkerer, and full-stack software developer."
+    />
+    <meta name="author" content="Debasis Sikdar" />
+    <meta property="og:title" content="Debasis Sikdar — Silicon, Systems & AI Runtime Engineering" />
+    <meta
+      property="og:description"
+      content="AVX2/AMX GEMM kernels (+34 tok/s), 15+ LLM architectures in pure C++, Linux USB DMA drivers (232.5 MB/s), and full-stack AI SaaS platforms."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#060911" />
+    <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+
+    <!-- Fonts: Space Grotesk (Display), Inter (UI), JetBrains Mono (Systems/Telemetry) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="./styles/main.css" />
+  </head>
+  <body>
+    <!-- Fast skippable boot sequence overlay (nod to Tim's loading-overlay) -->
+    <div id="boot-overlay" class="boot-overlay" aria-hidden="true">
+      <div class="boot-box">
+        <div class="boot-brand">ds<span class="boot-cursor">_</span></div>
+        <div class="boot-line" id="boot-status">INIT // KAI_RUNTIME :: AVX2_AMX_OK</div>
+        <div class="boot-bar"><span class="boot-bar-fill"></span></div>
+      </div>
+    </div>
+
+    <!-- Ambient Silicon + Tensor Canvas -->
+    <canvas id="neural-canvas" class="neural-canvas" aria-hidden="true"></canvas>
+
+    <!-- Subtle 8-Column Architectural Grid Guides -->
+    <div class="grid-guides" aria-hidden="true">
+      <span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span>
+    </div>
+
+    <!-- Top Navigation (Inspired by tim-gesemann.dev) -->
+    <header id="top" class="site-header">
+      <nav id="nav" class="top-nav" aria-label="Primary Navigation">
+        <div class="nav-brand-wrap">
+          <a href="#top" class="brand-monogram" aria-label="Debasis Sikdar Home">
+            ds<span class="brand-underscore">_</span>
+          </a>
+          <div class="status-pill" title="Currently engineering AI runtimes in Bangalore, India">
+            <span class="status-dot"></span>
+            <span>KAI_RUNTIME // BLR</span>
+          </div>
+        </div>
+
+        <ul class="nav-links" id="nav-links">
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#work">My Work</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#lab">Kernel Lab</a></li>
+          <li><a href="#achievements">Honours</a></li>
+          <li><a href="#contact-me">Contact</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <button
+            id="theme-toggle"
+            class="icon-pill-btn"
+            type="button"
+            aria-label="Switch between Cyber Dark and Architectural Blueprint theme"
+            title="Switch Theme (Cyber Silicon / Blueprint Paper)"
+          >
+            <span class="theme-indicator"></span>
+            <span id="theme-label">BLUEPRINT</span>
+          </button>
+          <a
+            href="./assets/Debasis_Sikdar_Resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="resume-nav-btn"
+          >
+            RESUME.PDF
+          </a>
+          <button
+            id="mobile-menu-btn"
+            class="mobile-menu-btn"
+            type="button"
+            aria-label="Toggle Menu"
+            aria-expanded="false"
+          >
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Fixed Left Social Rail & Back-to-Top (Direct homage to tim-gesemann.dev) -->
+    <aside class="social-rail" aria-label="Social Profiles">
+      <div id="back-to-top" class="back-to-top" hidden>
+        <a href="#top" aria-label="Back to top">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 4l-7 7 1.41 1.41L11 7.83V20h2V7.83l4.59 4.58L19 11z" />
+          </svg>
+          <p>BACK TO TOP</p>
+        </a>
+      </div>
+
+      <div class="socials">
+        <a
+          href="https://github.com/DebasisX"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="GitHub (@DebasisX)"
+          title="GitHub · @DebasisX"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M12 .5C5.73.5.5 5.74.5 12.02c0 5.1 3.29 9.42 7.86 10.95.58.1.79-.25.79-.56v-2.02c-3.2.7-3.88-1.39-3.88-1.39-.52-1.34-1.28-1.7-1.28-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.18 1.18a11.05 11.05 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.77.12 3.06.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.4-5.26 5.69.42.36.78 1.06.78 2.15v3.18c0 .31.21.67.8.56A11.53 11.53 0 0 0 23.5 12.02C23.5 5.74 18.27.5 12 .5z"
+            />
+          </svg>
+        </a>
+        <a
+          href="https://www.linkedin.com/in/debasis-sikdar-4a197b25a/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="LinkedIn Profile"
+          title="LinkedIn · Debasis Sikdar"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M19 3A2 2 0 0 1 21 5v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"
+            />
+          </svg>
+        </a>
+        <a
+          href="https://leetcode.com/u/IncinerateX"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="LeetCode (@IncinerateX)"
+          title="LeetCode · @IncinerateX (Global #2330)"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M13.48 2.13a1.25 1.25 0 0 1 1.77 0l.53.53a1.25 1.25 0 0 1 0 1.77l-7.2 7.2a3.25 3.25 0 0 0 0 4.6l3.35 3.35a3.25 3.25 0 0 0 4.6 0l1.95-1.95a1.25 1.25 0 1 1 1.77 1.77l-1.95 1.95a5.75 5.75 0 0 1-8.14 0l-3.35-3.35a5.75 5.75 0 0 1 0-8.14l6.67-7.73zm-2.23 10.62h9.5a1.25 1.25 0 1 1 0 2.5h-9.5a1.25 1.25 0 1 1 0-2.5z"
+            />
+          </svg>
+        </a>
+        <a
+          href="https://linktr.ee/debasisx"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Linktree"
+          title="Linktree · debasisx"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M13.5 2h-3v4.3L7.4 3.2 5.3 5.3l3.1 3.1H4v3h4.4l-3.1 3.1 2.1 2.1 3.1-3.1V22h3v-8.5l3.1 3.1 2.1-2.1-3.1-3.1H20v-3h-4.4l3.1-3.1-2.1-2.1-3.1 3.1V2z"
+            />
+          </svg>
+        </a>
+        <a
+          href="mailto:debasis.sikder123@gmail.com"
+          aria-label="Email Debasis Sikdar"
+          title="Email · debasis.sikder123@gmail.com"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4.2-8 5-8-5V6l8 5 8-5v2.2z"
+            />
+          </svg>
+        </a>
+      </div>
+    </aside>
+
+    <main>
+      <!-- HERO SECTION: Asymmetric 8-Column Layout -->
+      <section id="hero" class="hero-section">
+        <div class="hero-cta-col">
+          <div class="eyebrow-tag">
+            <span class="eyebrow-pulse"></span>
+            <span>C++ PERFORMANCE ENGINEER (AI RUNTIME) @ ZIROH LABS</span>
+          </div>
+
+          <p class="hero-hi">Hi! <span class="hero-spark" aria-hidden="true">⚡</span></p>
+          <div class="hero-name-block">
+            <span class="hero-my-name">my name is</span>
+            <h1 class="hero-title">Debasis Sikdar</h1>
+          </div>
+
+          <p class="hero-hook">
+            I turn <span class="accent-text">raw silicon</span> into intelligence.
+          </p>
+
+          <p class="hero-intro">
+            I'm an <strong>AI Runtime Innovator</strong>, <strong>Low-Level Systems Tinkerer</strong>, and
+            <strong>Full-Stack Engineer</strong> from India—hand-crafting AVX2/AMX GEMM kernels, Linux USB DMA
+            drivers, 15+ C++ LLM architectures, and production SaaS systems.
+          </p>
+
+          <div class="hero-btn-row">
+            <a href="#contact-me" class="wipe-btn">
+              <span>GET IN TOUCH</span>
+            </a>
+            <a href="#lab" class="ghost-btn">
+              <span>LAUNCH KERNEL LAB</span>
+              <span class="mono-arrow">→</span>
+            </a>
+          </div>
+
+          <div class="hero-stats-grid" id="hero-stats">
+            <!-- Populated dynamically with fallback markup for instant SSR feel -->
+            <div class="stat-chip">
+              <span class="stat-val">+34 tok/s</span>
+              <span class="stat-lbl">KAI Runtime Gain</span>
+            </div>
+            <div class="stat-chip">
+              <span class="stat-val">15+ LLMs</span>
+              <span class="stat-lbl">Pure CPU C++</span>
+            </div>
+            <div class="stat-chip">
+              <span class="stat-val">300%</span>
+              <span class="stat-lbl">Faster Than STL</span>
+            </div>
+            <div class="stat-chip">
+              <span class="stat-val">232.5 MB/s</span>
+              <span class="stat-lbl">Linux USB DMA</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Futuristic Interactive 3-Pillar Silicon Identity Console -->
+        <div class="hero-console-col">
+          <div class="silicon-console" id="persona-console">
+            <div class="console-topbar">
+              <div class="window-dots">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="console-node-id">SYS_IDENTITY // SELECT_MODE</span>
+              <span class="console-arch">x86_64 · AMX</span>
+            </div>
+
+            <!-- Interactive Persona Switcher -->
+            <div class="persona-tabs" role="tablist" aria-label="Engineering Persona Mode">
+              <button
+                type="button"
+                role="tab"
+                aria-selected="true"
+                class="persona-tab active"
+                data-persona="ai"
+              >
+                01. AI INNOVATOR
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected="false"
+                class="persona-tab"
+                data-persona="systems"
+              >
+                02. SYSTEMS TINKERER
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected="false"
+                class="persona-tab"
+                data-persona="software"
+              >
+                03. SOFTWARE DEV
+              </button>
+            </div>
+
+            <div class="console-body">
+              <div class="avatar-hud">
+                <div class="hud-frame">
+                  <img
+                    src="https://avatars.githubusercontent.com/u/115938061?v=4"
+                    alt="Debasis Sikdar"
+                    class="avatar-img"
+                    loading="eager"
+                    onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"
+                  />
+                  <div class="avatar-fallback" style="display: none">DS</div>
+                  <span class="hud-corner tl"></span>
+                  <span class="hud-corner tr"></span>
+                  <span class="hud-corner bl"></span>
+                  <span class="hud-corner br"></span>
+                </div>
+                <div class="hud-meta">
+                  <span id="persona-badge" class="persona-badge">01 // AI RUNTIME INNOVATOR</span>
+                  <h2 id="persona-title" class="persona-title">AI Runtime &amp; LLM Kernel Architect</h2>
+                  <p id="persona-tagline" class="persona-tagline">
+                    Running frontier LLMs directly on bare-metal CPUs without GPU bottlenecks.
+                  </p>
+                </div>
+              </div>
+
+              <div class="pipeline-strip">
+                <span class="pipeline-label">ACTIVE_BUS</span>
+                <code id="persona-pipeline">TOKENIZER ──▶ AVX2/AMX GEMM ──▶ KV_CACHE_TILE ──▶ +34 TOK/S</code>
+              </div>
+
+              <div class="register-dump" id="persona-registers">
+                <div>ARCH_TARGET   : x86_64 AVX2 + Intel AMX + ICX</div>
+                <div>RUNTIME_CORE  : Kompact AI (KAI) Co-designed w/ IIT</div>
+                <div>MODELS_PORTED : Gemma · OpenELM · Qwen3 · Phi (15+)</div>
+                <div>ACCELERATION  : 4.0x ICX speedup · 2.0x over ONNX</div>
+              </div>
+
+              <ul class="persona-highlights" id="persona-highlights">
+                <li>Engineered hand-tuned AVX2, AMX &amp; SIMD GEMM kernels adding +34 tokens/sec</li>
+                <li>Implemented 15+ LLM families from scratch in zero-overhead C++</li>
+                <li>Built O(n log n) Hyperspace Classifier (50x faster inference vs SVM) &amp; Mistral-7B RAG</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 01: SKILLS ("I'M GOOD AT THIS") -->
+      <section id="skills" class="section-band section-surface">
+        <div class="section-header">
+          <span class="section-index">01 // CAPABILITY MATRIX</span>
+          <div class="section-title-row">
+            <h2>I'M GOOD AT THIS</h2>
+            <div class="filter-group" id="skill-filters" role="group" aria-label="Filter skills by domain">
+              <button type="button" class="filter-chip active" data-filter="all">ALL [12]</button>
+              <button type="button" class="filter-chip" data-filter="silicon">SILICON &amp; SIMD</button>
+              <button type="button" class="filter-chip" data-filter="ai">AI &amp; ML</button>
+              <button type="button" class="filter-chip" data-filter="systems">KERNEL &amp; OPS</button>
+              <button type="button" class="filter-chip" data-filter="fullstack">FULL-STACK</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="skills-grid" id="skills-grid">
+          <!-- Rendered by app.js -->
+        </div>
+      </section>
+
+      <!-- SECTION 02: PROJECTS ("THINGS I ENGINEERED") -->
+      <section id="work" class="section-band">
+        <div class="section-header">
+          <span class="section-index">02 // PRODUCTION &amp; RESEARCH ARTIFACTS</span>
+          <div class="section-title-row">
+            <h2>THINGS I ENGINEERED</h2>
+            <div class="filter-group" id="project-filters" role="group" aria-label="Filter projects by category">
+              <button type="button" class="filter-chip active" data-filter="all">ALL SYSTEMS [9]</button>
+              <button type="button" class="filter-chip" data-filter="ai">AI RUNTIME &amp; ML</button>
+              <button type="button" class="filter-chip" data-filter="systems">C / x86 / KERNEL</button>
+              <button type="button" class="filter-chip" data-filter="fullstack">SAAS &amp; CRYPTO</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="work-grid" id="work-grid">
+          <!-- 3-column Tim Gesemann-inspired interactive cards rendered by app.js -->
+        </div>
+      </section>
+
+      <!-- SECTION 03: EXPERIENCE TIMELINE (Scroll-Animated Blueprint SVG Path) -->
+      <section id="experience" class="section-band blueprint-section">
+        <div class="section-header">
+          <span class="section-index">03 // EXECUTION TRACE · 2022 → 2026</span>
+          <div class="section-title-row">
+            <h2>EXPERIENCE &amp; TRAJECTORY</h2>
+            <span class="blueprint-readout" id="scroll-trace-pct">TRACE_SYNC: 0%</span>
+          </div>
+        </div>
+
+        <div class="timeline-stage" id="timeline-stage">
+          <!-- Dynamic Winding Circuit SVG Trace (Inspired by tim-gesemann.dev #experience) -->
+          <svg
+            id="timeline-svg"
+            class="timeline-svg"
+            viewBox="0 0 200 1200"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <path
+              class="timeline-track-bg"
+              d="M 100 10 C 175 110, 25 210, 100 310 C 175 410, 25 510, 100 610 C 175 710, 25 810, 100 910 C 175 1010, 45 1100, 100 1190"
+            />
+            <path
+              id="timeline-track-active"
+              class="timeline-track-active"
+              d="M 100 10 C 175 110, 25 210, 100 310 C 175 410, 25 510, 100 610 C 175 710, 25 810, 100 910 C 175 1010, 45 1100, 100 1190"
+            />
+          </svg>
+
+          <div class="timeline-items" id="timeline-items">
+            <!-- Rendered by app.js -->
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 04: INTERACTIVE KERNEL & AI WORKBENCH -->
+      <section id="lab" class="section-band section-surface">
+        <div class="section-header">
+          <span class="section-index">04 // INTERACTIVE SILICON &amp; SHELL WORKBENCH</span>
+          <div class="section-title-row">
+            <h2>TINKERER'S KERNEL LAB</h2>
+            <p class="section-sub">
+              Simulate AVX2/AMX register tiling or inspect my systems directly from the interactive shell.
+            </p>
+          </div>
+        </div>
+
+        <div class="lab-grid">
+          <!-- Left: Live SIMD / GEMM Register Tile Simulator -->
+          <div class="lab-card">
+            <div class="lab-card-head">
+              <span class="mono-tag">GEMM_MICROKERNEL_SIM</span>
+              <span class="live-badge">60FPS REGISTER VIEW</span>
+            </div>
+
+            <div class="gemm-mode-buttons" id="gemm-buttons">
+              <button type="button" class="gemm-btn" data-mode="scalar">01. Scalar C++</button>
+              <button type="button" class="gemm-btn" data-mode="openmp">02. OpenMP Tiled</button>
+              <button type="button" class="gemm-btn active" data-mode="kai_amx">03. KAI AVX2 + AMX</button>
+            </div>
+
+            <div class="gemm-visual-wrap">
+              <div class="gemm-canvas-box">
+                <canvas id="gemm-canvas" width="260" height="260" aria-label="8x8 SIMD matrix tile heatmap"></canvas>
+                <span class="matrix-caption">8×8 FP32/INT8 REGISTER BLOCK (DASHED = L1 TILE)</span>
+              </div>
+
+              <div class="gemm-telemetry">
+                <div class="telemetry-stat">
+                  <span class="t-label">INFERENCE SPEED</span>
+                  <strong class="t-value accent" id="gemm-tok">46.8 tok/s</strong>
+                  <div class="t-bar"><span id="gemm-bar" style="width: 96%"></span></div>
+                </div>
+                <div class="telemetry-grid-mini">
+                  <div>
+                    <span>GAIN</span>
+                    <strong id="gemm-speedup">4.0x ICX (+34.4 tok/s)</strong>
+                  </div>
+                  <div>
+                    <span>CACHE HIT</span>
+                    <strong id="gemm-cache">98.4% L1D Hit</strong>
+                  </div>
+                  <div>
+                    <span>VECTOR WIDTH</span>
+                    <strong id="gemm-width">512b / AMX Tile</strong>
+                  </div>
+                  <div>
+                    <span>NUMA BUS</span>
+                    <strong id="gemm-numa">Zero Cross-Socket</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <pre class="code-peek"><code id="gemm-code"></code></pre>
+          </div>
+
+          <!-- Right: Interactive Tinkerer's CLI Terminal -->
+          <div class="lab-card terminal-card">
+            <div class="lab-card-head">
+              <div class="window-dots">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="mono-tag">debasis@kai-node:~ (zsh)</span>
+              <button type="button" id="term-clear-btn" class="mini-action-btn">CLEAR</button>
+            </div>
+
+            <div class="quick-cmds" aria-label="Quick terminal commands">
+              <button type="button" data-cmd="help">help</button>
+              <button type="button" data-cmd="whoami">whoami</button>
+              <button type="button" data-cmd="lscpu">lscpu</button>
+              <button type="button" data-cmd="models">models</button>
+              <button type="button" data-cmd="bench">bench</button>
+              <button type="button" data-cmd="usb-stat">usb-stat</button>
+              <button type="button" data-cmd="honours">honours</button>
+              <button type="button" data-cmd="resume">resume</button>
+            </div>
+
+            <div id="terminal-output" class="terminal-output" role="log" aria-live="polite"></div>
+
+            <form id="terminal-form" class="terminal-input-row" autocomplete="off">
+              <label for="terminal-input" class="prompt-prefix">debasis@kai:~$ </label>
+              <input
+                id="terminal-input"
+                type="text"
+                placeholder="Type 'help', 'models', 'lscpu', 'bench'..."
+                spellcheck="false"
+              />
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 05: ACHIEVEMENTS & HARVARD / IBM CREDENTIALS -->
+      <section id="achievements" class="section-band">
+        <div class="section-header">
+          <span class="section-index">05 // BENCHMARKS, RANKS &amp; VERIFIED CREDENTIALS</span>
+          <div class="section-title-row">
+            <h2>HONOURS &amp; CERTIFICATIONS</h2>
+          </div>
+        </div>
+
+        <div class="honours-layout">
+          <div class="achievements-grid" id="achievements-grid">
+            <!-- Rendered by app.js -->
+          </div>
+          <div class="certs-list" id="certs-list">
+            <!-- Rendered by app.js -->
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 06: CONTACT ME (Asymmetric 8-Col Grid inspired by tim-gesemann.dev) -->
+      <section id="contact-me" class="section-band section-surface contact-section">
+        <div class="section-header">
+          <span class="section-index">06 // OPEN SOCKET · INITIATE HANDSHAKE</span>
+          <div class="section-title-row">
+            <h2>CONTACT ME</h2>
+          </div>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-aside">
+            <p class="contact-lead">
+              Building an AI runtime, squeezing every cycle out of modern CPUs, or architecting an ambitious
+              product? Let's start a dialogue.
+            </p>
+
+            <div class="direct-channels">
+              <div class="channel-card">
+                <span class="channel-lbl">DIRECT EMAIL</span>
+                <div class="channel-row">
+                  <a href="mailto:debasis.sikder123@gmail.com" class="channel-val">
+                    debasis.sikder123@gmail.com
+                  </a>
+                  <button type="button" id="copy-email-btn" class="mini-action-btn">COPY</button>
+                </div>
+              </div>
+
+              <div class="channel-card">
+                <span class="channel-lbl">BASE NODES</span>
+                <p class="channel-val">Bangalore, KA &amp; Kolkata, WB — India</p>
+              </div>
+
+              <div class="channel-links-grid">
+                <a href="https://github.com/DebasisX" target="_blank" rel="noopener noreferrer">
+                  GitHub · @DebasisX ↗
+                </a>
+                <a
+                  href="https://www.linkedin.com/in/debasis-sikdar-4a197b25a/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  LinkedIn Profile ↗
+                </a>
+                <a href="https://leetcode.com/u/IncinerateX" target="_blank" rel="noopener noreferrer">
+                  LeetCode · @IncinerateX ↗
+                </a>
+                <a href="./assets/Debasis_Sikdar_Resume.pdf" target="_blank" rel="noopener noreferrer">
+                  Download Resume (PDF) ↗
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tim Gesemann-inspired Contact Form with live character counters -->
+          <form id="contact-form" class="contact-form" novalidate>
+            <div class="input-container">
+              <input
+                id="c-name"
+                name="name"
+                type="text"
+                maxlength="50"
+                placeholder="name"
+                required
+                aria-label="Your name"
+              />
+              <small data-counter-for="c-name">0/50</small>
+            </div>
+
+            <div class="input-container">
+              <input
+                id="c-email"
+                name="email"
+                type="email"
+                maxlength="50"
+                placeholder="e-mail address"
+                required
+                aria-label="Your email address"
+              />
+              <small data-counter-for="c-email">0/50</small>
+            </div>
+
+            <div class="input-container">
+              <input
+                id="c-subject"
+                name="subject"
+                type="text"
+                maxlength="80"
+                placeholder="subject (e.g. AI Runtime Role / Systems Collaboration)"
+                required
+                aria-label="Subject"
+              />
+              <small data-counter-for="c-subject">0/80</small>
+            </div>
+
+            <div class="input-container textarea-container">
+              <textarea
+                id="c-message"
+                name="message"
+                maxlength="500"
+                placeholder="message"
+                required
+                aria-label="Your message"
+              ></textarea>
+              <small data-counter-for="c-message">0/500</small>
+            </div>
+
+            <div class="form-footer">
+              <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+              <button type="submit" class="wipe-btn submit-btn">
+                <span>TRANSMIT MESSAGE →</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-left">
+          <span class="footer-brand">ds_</span>
+          <p>© <span id="footer-year">2026</span> Debasis Sikdar. Engineered for edge deployment on Vercel.</p>
+        </div>
+        <ul class="footer-links">
+          <li><a href="https://github.com/DebasisX" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li>|</li>
+          <li>
+            <a
+              href="https://www.linkedin.com/in/debasis-sikdar-4a197b25a/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              LinkedIn
+            </a>
+          </li>
+          <li>|</li>
+          <li>
+            <a href="https://leetcode.com/u/IncinerateX" target="_blank" rel="noopener noreferrer">LeetCode</a>
+          </li>
+          <li>|</li>
+          <li><a href="./assets/Debasis_Sikdar_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a></li>
+        </ul>
+      </div>
+    </footer>
+
+    <!-- Interactive Project Architecture Deep-Dive Modal -->
+    <div id="project-modal" class="modal-backdrop" hidden aria-modal="true" role="dialog" aria-labelledby="modal-title">
+      <div class="modal-dialog">
+        <div class="modal-topbar">
+          <span id="modal-domain" class="mono-tag">ARCHITECTURE_SPEC</span>
+          <button type="button" id="modal-close" class="modal-close-btn" aria-label="Close modal">✕ ESC</button>
+        </div>
+        <div class="modal-content">
+          <div class="modal-metric" id="modal-metric"></div>
+          <h3 id="modal-title"></h3>
+          <p id="modal-summary" class="modal-summary"></p>
+
+          <h4 class="modal-subhead">SYSTEM ARCHITECTURE &amp; OPTIMIZATIONS</h4>
+          <ul id="modal-arch" class="modal-arch-list"></ul>
+
+          <div id="modal-tech" class="modal-tech-pills"></div>
+
+          <div id="modal-links" class="modal-actions"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Floating Toast Notification -->
+    <div id="toast" class="toast" hidden role="status" aria-live="polite"></div>
+
+    <script type="module" src="./scripts/app.js"></script>
+  </body>
+</html>
