@@ -365,30 +365,28 @@ export const PROJECTS = [
     ]
   },
   {
-    id: "ceazy-os",
-    code: "[10] OS & COMPILERS · ASM / DSL",
-    title: "Ceazy x86 OS & ResLan Compiler DSL",
-    category: "systems",
-    categories: ["systems"],
-    badge: "x86 OS · COMPILER",
-    metric: "CUSTOM BOOTLOADER · FS · PDF DSL",
+    id: "reslan",
+    code: "[10] DEVELOPER TOOL · JSON -> PDF",
+    title: "ResLan — JSON-to-ATS Resume Generator",
+    category: "fullstack",
+    categories: ["fullstack"],
+    badge: "PYTHON · REPORTLAB · C",
+    metric: "JSON SCHEMA -> ATS-FRIENDLY PDF",
     summary:
-      "Bare-metal x86 Assembly operating system prototype featuring a custom filesystem and interactive terminal, paired with ResLan—a declarative domain-specific language compiling source into exact PDF layouts.",
+      "Declarative JSON-based resume specification and CLI generator that compiles structured resume schemas into clean, ATS-compliant PDFs with automatic pagination, text wrapping, and dynamic hyperlink detection.",
     actionLabel: "Inspect Specs",
-    github: "https://github.com/DebasisX/Ceazy",
-    secondaryLink: "https://github.com/DebasisX/ResLan",
-    secondaryLabel: "ResLan DSL Repo",
-    tech: ["x86 Assembly", "C", "Bootloader", "File System", "Lexer / AST Compiler"],
+    github: "https://github.com/DebasisX/ResLan",
+    tech: ["Python", "ReportLab", "JSON Schema", "C CLI Wrapper", "argparse", "textwrap"],
     architecture: [
-      "x86 Assembly bootstrap transitioning to interactive VGA text-mode shell.",
-      "Minimal block table and directory primitives for bare-metal file persistence.",
-      "ResLan custom lexer and layout AST compiler providing deterministic typographic control over PDF output."
+      "Structured JSON schema supporting contact info, auto-hyperlinked http/https social URLs, summary, skills, work experience, education, projects, achievements, certifications, and languages.",
+      "Programmatic ReportLab canvas layout engine with vertical space checking (check_space) for automatic multi-page overflow, centered string-width header alignment, clickable PDF linkURL regions, and textwrap bullet formatting.",
+      "Lightweight C CLI wrapper (run.c -> reslan) invoking the Python ReportLab generator via `reslan <input.json> <output_base>` with exit-code propagation."
     ],
     metrics: [
-      { label: "OS Target", value: "Bare-metal x86" },
-      { label: "Subsystems", value: "Boot + FS + Shell" },
-      { label: "DSL Pipeline", value: "Lexer -> AST -> PDF" },
-      { label: "Repos", value: "Ceazy + ResLan" }
+      { label: "Input Format", value: "JSON Schema" },
+      { label: "Output Engine", value: "ReportLab PDF" },
+      { label: "CLI Entrypoint", value: "C Wrapper (run.c)" },
+      { label: "URL Handling", value: "Auto Hyperlinks" }
     ]
   }
 ];
