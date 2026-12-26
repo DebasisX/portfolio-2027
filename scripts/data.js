@@ -1,486 +1,512 @@
+/**
+ * Debasis Sikdar — Monograph Ledger Portfolio Data
+ * Single source of truth for identity, flagship research & systems dossiers,
+ * complete artifact index, experience ledger, technical capabilities, and credentials.
+ */
+
 export const PROFILE = {
   name: "Debasis Sikdar",
-  monogram: "ds",
   handle: "DebasisX",
+  edition: "EDITION 2026",
+  headerSubtitle: "CS Engineer · C++ & AI Runtime",
+  headlineRole: "CS Engineer, C++ AI Runtime Architect, & Scientific Mind.",
   role: "C++ Performance Engineer (AI Runtime)",
   company: "Ziroh Labs · Kompact AI",
+  education: "B.Tech CSE · KIIT University (2022–2026) · CGPA 8.38/10",
   location: "Bangalore & Kolkata, India",
   email: "debasis.sikder123@gmail.com",
-  avatar: "https://avatars.githubusercontent.com/u/115938061?v=4",
+  portrait: "./assets/portrait-whiteboard.jpg",
+  portraitAlt:
+    "Debasis Sikdar writing ancestral reconstruction and credal lower envelope derivations on a whiteboard",
+  portraitCaption: "FIG. 1 — CREDAL LOWER ENVELOPE & JC69 MLE DERIVATIONS",
+  bio:
+    "I engineer deterministic, hardware-profiled C++23 inference runtimes and study formal probabilistic inference. My work spans heterogeneous CPU + GPU + NPU execution, hand-tuned AVX2/AMX GEMM kernels inside Ziroh Labs' KAI runtime, and provable error bounds in ancestral sequence reconstruction.",
+  counterFieldLines: [
+    "C++23 / SIMD / CUDA",
+    "HETERO. AI RUNTIME",
+    "PROBABILITY & TREES",
+    "LINUX KERNEL / DMA"
+  ],
   resumeUrl: "./resume.html",
   links: {
     github: "https://github.com/DebasisX",
     linkedin: "https://www.linkedin.com/in/debasis-sikdar-4a197b25a/",
     leetcode: "https://leetcode.com/u/IncinerateX",
     linktree: "https://linktr.ee/debasisx"
-  },
-  heroStats: [
-    { value: "+34 tok/s", label: "KAI Runtime Gain", detail: "AVX2/AMX GEMM kernels" },
-    { value: "15+ LLMs", label: "Built From Scratch", detail: "Pure CPU-optimized C++" },
-    { value: "300%", label: "Faster Than C++ STL", detail: "x86 ASM & AVX2 vector" },
-    { value: "232.5 MB/s", label: "Linux USB Driver", detail: "Multithreaded DMA + IRQ" }
-  ]
-};
-
-export const PERSONAS = {
-  ai: {
-    id: "ai",
-    badge: "01 // AI RUNTIME INNOVATOR",
-    title: "AI Runtime & LLM Kernel Architect",
-    accent: "#00f0ff",
-    tagline: "Running frontier LLMs directly on bare-metal CPUs without GPU bottlenecks.",
-    pipeline: "TOKENIZER ──▶ AVX2/AMX GEMM ──▶ KV_CACHE_TILE ──▶ +34 TOK/S",
-    registerDump: [
-      "ARCH_TARGET   : x86_64 AVX2 + Intel AMX + ICX",
-      "RUNTIME_CORE  : Kompact AI (KAI) Co-designed w/ IIT",
-      "MODELS_PORTED : Gemma · OpenELM · Qwen3 · Phi (15+)",
-      "ACCELERATION  : 4.0x ICX speedup · 2.0x over ONNX"
-    ],
-    highlights: [
-      "Engineered hand-tuned AVX2, AMX & SIMD GEMM kernels adding +34 tokens/sec",
-      "Implemented 15+ LLM families from scratch in zero-overhead C++",
-      "Built O(n log n) Hyperspace Classifier (50x faster inference vs SVM) & Mistral-7B RAG"
-    ]
-  },
-  systems: {
-    id: "systems",
-    badge: "02 // SYSTEMS TINKERER",
-    title: "Low-Level Kernel & Silicon Tinkerer",
-    accent: "#ff5533",
-    tagline: "Speaking fluent x86 assembly, cache lines, NUMA topologies, and kernel interrupts.",
-    pipeline: "URB_SUBMIT ──▶ IRQ_HANDLER ──▶ DMA_RING_BUF ──▶ 232.5 MB/S",
-    registerDump: [
-      "RING_LEVEL    : Linux Kernel Driver + x86_64 ASM",
-      "MEMORY_MODEL  : 64B Cache-Aligned · NUMA Node-Local",
-      "DATA_STRUCTS  : Custom C Vector (300% > std::vector)",
-      "OS_RESEARCH   : Ceazy x86 OS (Filesystem + Shell)"
-    ],
-    highlights: [
-      "Production-grade multithreaded Linux USB driver with DMA & +25% CPU efficiency",
-      "Custom C & x86 Assembly STL replacement with 4x AVX2 throughput boost",
-      "NUMA-aware OpenMP scheduling keeping tensor tiles local per socket"
-    ]
-  },
-  software: {
-    id: "software",
-    badge: "03 // SOFTWARE DEVELOPER",
-    title: "Full-Stack Product & Distributed Builder",
-    accent: "#7c5cff",
-    tagline: "Turning systems rigor into resilient SaaS platforms, cryptographic protocols, and live products.",
-    pipeline: "REACT_UI ──▶ DJANGO_REST ──▶ REDIS_PUBSUB ──▶ XGBOOST_ML",
-    registerDump: [
-      "FLAGSHIP_SAAS : B2S Platform (18,000+ LOC Production)",
-      "IMPACT_METRIC : +35% Client Sales · +40% Net Profit",
-      "CRYPTO_ENGINE : Offlet Dual-HMAC Offline Token Ledger",
-      "CLOUD_DEPLOY  : Docker · Redis · WebSockets · Vercel"
-    ],
-    highlights: [
-      "Founded B2S SaaS linking manufacturers & retailers with real-time ML analytics",
-      "Designed dual-signature HMAC offline digital wallet with double-spend prevention",
-      "Shipped Dockerized RAG microservices with OTP & CSRF hardening (-15% downtime)"
-    ]
   }
 };
 
-export const SKILLS = [
+export const SPECIALTIES = [
   {
-    name: "C++ (17/20)",
-    category: "silicon",
-    tag: "Core Language",
-    proof: "15+ LLM architectures & KAI runtime kernels built from scratch",
-    glyph: "C++"
+    index: "[01] HETEROGENEOUS AI RUNTIMES",
+    title: "Modern C++23 & Silicon Kernels",
+    body:
+      "Profile-guided CPU + GPU + NPU execution, AVX2/AVX-512/VNNI/AMX micro-kernels, CUDA/Vulkan/Hexagon backends, and cache-blocked GEMM built for reproducible throughput."
   },
   {
-    name: "C & x86 Assembly",
-    category: "silicon",
-    tag: "Bare Metal",
-    proof: "300% faster custom vector over C++ STL + Ceazy x86 OS",
-    glyph: "ASM"
+    index: "[02] SCIENTIFIC & STATISTICAL INQUIRY",
+    title: "Ancestral Reconstruction & Bounds",
+    body:
+      "Exact tree reconstruction solvers, sharp pointwise posterior error floors, safeguarded JC69 maximum-likelihood calibration, and finite-sample selective risk guarantees."
+  }
+];
+
+export const EMPIRICAL_RIGOR = [
+  { value: "207/207", label: "DREX VS LLAMA.CPP (i7 + Xe)" },
+  { value: "45/45", label: "DREX VS VLLM 0.19 (A100)" },
+  { value: "0.744 pp", label: "JC69 DEEP-DRIFT ECE" },
+  { value: "2.921%", label: "SHARP DEPTH-6 TREE FLOOR" }
+];
+
+export const FLAGSHIP_DOSSIERS = [
+  {
+    id: "drex-ai",
+    code: "[F-01] FLAGSHIP SYSTEMS · C++23",
+    title: "dreX_AI — Profile-Guided Heterogeneous Inference Engine",
+    subtitle:
+      "Zero-dependency C++23 runtime executing LLMs, VLMs, and flow-matching diffusion across CPU + GPU + NPU simultaneously.",
+    summary:
+      "Measures the target silicon first via drex_probe (real GFLOP/s, DRAM/VRAM bandwidth, launch latency, bus contention) and compiles winning tile geometry and roofline policies directly into the binary. Per-model auto-tuning runs inside a 10 s budget with paired token-identical verification; a capacity-tiered planner cascades layers GPU -> NPU -> CPU and re-balances online under thermal throttling.",
+    pipeline:
+      "profiler (drex_probe v7) -> tuner (<=10s verified) -> planner (GPU/NPU/CPU splits) -> models (LLM/VLM/DiT) -> kernels -> paged KV / C ABI",
+    repoUrl: "https://github.com/DebasisX/dreX_AI",
+    secondaryUrl: "https://github.com/DebasisX/dreX_AI/tree/main/benchmarks",
+    secondaryLabel: "Benchmark Reports",
+    tableHead: ["Campaign (Dec 2026)", "Hardware / Baseline", "Outcome"],
+    tableRows: [
+      ["i7-1165G7 + Iris Xe (all modes)", "vs llama.cpp b13333 · 1–8 clients", "207 / 207 ahead (up to 2.32x)"],
+      ["NVIDIA A100-SXM4-80GB", "vs vLLM 0.19.1 · 3 models", "45 / 45 ahead (1.55–1.70x tg128)"],
+      ["i7-13700HX + RTX 5050 Laptop", "vs llama.cpp CUDA · 99 cases", "88 ahead, 11 ties, 0 losses"],
+      ["Snapdragon 8s Gen 4 (Android)", "CPU + Adreno 825 + Hexagon NPU", "48 / 59 ahead (6,438 tok/s pp512)"]
+    ],
+    tags: [
+      "C++23",
+      "AVX-512 / AMX / VNNI / NEON",
+      "CUDA / Vulkan / ROCm / Metal",
+      "Hexagon HTP / DirectML",
+      "PagedAttention",
+      "Qwen 3.8 / DeepSeek MLA / DiT"
+    ]
   },
   {
-    name: "AVX2 / AMX / SIMD",
-    category: "silicon",
-    tag: "Vector Intrinsics",
-    proof: "Tiled GEMM kernels delivering +34 tok/s & 4x ICX speedup",
-    glyph: "SIMD"
-  },
-  {
-    name: "OpenMP & NUMA",
-    category: "silicon",
-    tag: "Parallel Compute",
-    proof: "Dynamic scheduling, thread affinity & socket-local cache tiling",
-    glyph: "NUMA"
-  },
-  {
-    name: "Linux Kernel & DMA",
-    category: "systems",
-    tag: "OS Internals",
-    proof: "Multithreaded USB driver sustaining 232.5 MB/s with IRQ handling",
-    glyph: "KERN"
-  },
-  {
-    name: "KAI & LLM Runtimes",
-    category: "ai",
-    tag: "AI Inference",
-    proof: "Gemma, OpenELM, Qwen3 & Microsoft Phi in pure CPU C++",
-    glyph: "KAI"
-  },
-  {
-    name: "PyTorch & Scikit-Learn",
-    category: "ai",
-    tag: "ML Research",
-    proof: "O(n log n) Hyperspace classifier — 99.4% acc & 50x faster vs SVM",
-    glyph: "ML"
-  },
-  {
-    name: "FAISS · RAG · Ollama",
-    category: "ai",
-    tag: "GenAI Systems",
-    proof: "Mistral-7B university assistant & Gemini real-time voice agent",
-    glyph: "RAG"
-  },
-  {
-    name: "Python",
-    category: "fullstack",
-    tag: "Systems & AI Glue",
-    proof: "C++/Python shared inference bindings, Django/Flask & ML pipelines",
-    glyph: "PY"
-  },
-  {
-    name: "Django & Flask APIs",
-    category: "fullstack",
-    tag: "Backend",
-    proof: "18k+ LOC B2S SaaS backend & Offlet cryptographic transaction API",
-    glyph: "API"
-  },
-  {
-    name: "React · Redis · WS",
-    category: "fullstack",
-    tag: "Realtime Web",
-    proof: "Live WebSocket chat, Redis caching & AI logistics dashboards",
-    glyph: "WEB"
-  },
-  {
-    name: "Docker · Git · CI/CD",
-    category: "systems",
-    tag: "DevOps & Cloud",
-    proof: "IBM Certified DevOps · Containerized deployments & Vercel pipelines",
-    glyph: "OPS"
+    id: "bio-com-research",
+    code: "[F-02] FLAGSHIP RESEARCH · THEORY & C++17",
+    title: "bio-com-research — Ancestral Reconstruction from Related Copies",
+    subtitle:
+      "Exact limits, 8-group compressed phylogenetic inference, JC69 maximum likelihood, and calibrated selective prediction.",
+    summary:
+      "Investigates how accurately a hidden four-symbol string can be recovered from correlated, imperfect copies when ancestry is unknown and an online estimator retains only eight compressed groups. Combines C++17 exact reconstruction solvers and closed-form complete-tree error lower bounds with safeguarded Newton JC69 distance estimation, martingale-calibrated selective abstention, hybrid-tree root audits, and (3,6) LDPC storage checkpoints.",
+    pipeline:
+      "V1/V2 Exact Solvers (679,652 checks) -> Pointwise Tree Bound -> 8-Group Sketch + JC69 MLE -> Betting Calibration & Hoeffding Router -> Audit",
+    repoUrl: "https://github.com/DebasisX/bio-com-research",
+    secondaryUrl: "https://github.com/DebasisX/bio-com-research/blob/main/REPORT.pdf",
+    secondaryLabel: "Report PDF",
+    tableHead: ["Stage / Study", "Experimental Scope", "Verified Result"],
+    tableRows: [
+      ["Complete-tree posterior limit", "Binary tree, p = 0.21, depth 6 -> inf", "2.92058% floor (2.92097% limit)"],
+      ["8-group compressed streaming", "95/100 founder skew (1,317 sites)", "28.63% miss vs 100% majority vote"],
+      ["JC69 MLE distance kernel", "128 paired deep-drift streams", "ECE 6.654 pp -> 0.744 pp"],
+      ["Calibrated mixed-stream policy", "4,096 held-out streams (5% target)", "50.9% cov · 1.076% all / 4.948% deep"],
+      ["Quota cap & LDPC checkpoints", "980/18 replay · 256 bit-flip cycles", "0.205% overall err · 1.403% vs 36.17%"]
+    ],
+    tags: [
+      "C++17",
+      "Python / SciPy",
+      "JC69 MLE (Newton)",
+      "Selective Inference",
+      "Hoeffding / Martingales",
+      "LDPC (3,6) Codes"
+    ]
   }
 ];
 
 export const PROJECTS = [
   {
-    id: "kai-inference",
-    title: "CPU Inference Engine & Ternary ResNet",
-    domain: "ai",
-    domainLabel: "AI RUNTIME · C++ / SIMD",
-    metric: "2x Faster Than ONNX · +34 tok/s",
+    id: "drex-ai",
+    code: "[01] AI RUNTIME · C++23",
+    title: "dreX_AI: Heterogeneous CPU + GPU + NPU Engine",
+    category: "systems",
+    categories: ["systems", "ai"],
+    badge: "C++23 · HETERO",
+    metric: "207/207 VS LLAMA.CPP · 45/45 VS VLLM",
     summary:
-      "CPU-optimized C++ shared inference library with Python bindings, tiled GEMM kernels, AVX2/AMX intrinsics, and a 2-bit ternary quantized ResNet-50 engine beating ONNX Runtime by 2x.",
-    tech: ["C++", "AVX2", "AMX", "OpenMP", "Tiled GEMM", "Python CTypes"],
+      "Zero-dependency C++23 inference engine for LLMs, VLMs, and flow-matching diffusion that profiles exact silicon first, auto-tunes verified plans per model, and runs CPU, GPU, and NPU concurrently.",
+    actionLabel: "Inspect Dossier",
+    github: "https://github.com/DebasisX/dreX_AI",
+    secondaryLink: "https://github.com/DebasisX/dreX_AI/tree/main/benchmarks",
+    secondaryLabel: "Benchmark Reports",
+    tech: ["C++23", "AVX-512 / AMX / VNNI", "CUDA / Vulkan / Metal", "Hexagon HTP / OpenVINO", "PagedAttention", "C ABI & Python SDK"],
+    architecture: [
+      "drex_probe hardware profiler emits schema v7 drex_hw_profile.json (real GFLOP/s, DRAM/VRAM bandwidth, launch latency, bus contention) compiled directly into hot paths via CMake.",
+      "Per-model auto-tuner evaluates placement and kernel strategies inside a 10 s budget, promoting plans only after paired token-identical speedups.",
+      "Capacity-tiered heterogeneous planner cascades layers GPU -> NPU -> CPU, shards prefill across devices, and re-balances online when a device thermally throttles.",
+      "Supports Qwen 2–3.8 (incl. Hybrid Gated DeltaNet & MoE), Qwen2/2.5-VL, Llama 3–4, Gemma 1–3, DeepSeek-V2/V3/R1 (MLA), Phi-3/4, Mistral/Mixtral, and Qwen-Image-2.1 DiT.",
+      "Zero-copy mmap GGUF (Q2_K–F32, IQ2–IQ4) & Safetensors (FP8, AWQ, GPTQ, MXFP4), online VNNI weight packing, BF16/INT8/FP8/Q4_0 KV cache, OpenAI-compatible drex_serve, and Android APK."
+    ],
+    metrics: [
+      { label: "i7-1165G7 vs llama.cpp", value: "207 / 207 wins" },
+      { label: "A100-80GB vs vLLM", value: "45 / 45 (1.70x)" },
+      { label: "RTX 5050 Laptop", value: "88W · 11T · 0L" },
+      { label: "Snapdragon Hexagon", value: "6,438 tok/s pp512" }
+    ]
+  },
+  {
+    id: "bio-com-research",
+    code: "[02] RESEARCH · C++17 & THEORY",
+    title: "bio-com-research: Ancestral Reconstruction Bounds",
+    category: "research",
+    categories: ["research"],
+    badge: "RESEARCH · C++17",
+    metric: "2.921% FLOOR · ECE 6.65 -> 0.74 PP",
+    summary:
+      "Formal theoretical and empirical monograph on recovering a hidden 4-symbol string from correlated copies under an 8-group memory cap, establishing sharp pointwise error floors and calibrated selective risk bounds.",
+    actionLabel: "View Derivation",
+    github: "https://github.com/DebasisX/bio-com-research",
+    secondaryLink: "https://github.com/DebasisX/bio-com-research/blob/main/REPORT.pdf",
+    secondaryLabel: "Read Report PDF",
+    tech: ["C++17", "Python 3.12", "JC69 Maximum Likelihood", "Betting Martingales", "Hoeffding Routing", "LDPC (3,6)"],
+    architecture: [
+      "Deterministic V1 O(nm) independent-column solver and V2 tree-budget dynamic programming + iterative deepening solver validated across 679,652 exact checks (198,384 enumerated labeled tree patterns).",
+      "Proved sharp pointwise posterior error lower bound on complete trees: at depth 6 (p = 0.21), even unanimous leaves suffer >= 2.92058% conditional error (limit 2.92097%), ruling out 1% error at any positive coverage.",
+      "Compressed 8-group streaming estimator cut misses on founder-divergent sites from 100% (majority vote, 1,317/1,317) to 28.63% under 95/100 founder skew.",
+      "Safeguarded Newton JC69 likelihood distance kernel (max error 4.663e-15 vs Brent) reduced deep-drift Expected Calibration Error from 6.654 pp to 0.744 pp across 128 paired streams.",
+      "Independently calibrated betting-martingale quotas with 64-column Hoeffding router (d_p <= 1.33e-9) achieved 50.9% coverage at 1.076% overall and 4.948% deep error; 980/18 cap cut overall error to 0.205%. Regular (3,6) LDPC checkpoints reduced noisy-storage errors from 36.168% to 1.403%."
+    ],
+    metrics: [
+      { label: "Exact Checks", value: "679,652" },
+      { label: "Deep-Drift ECE", value: "6.654 -> 0.744 pp" },
+      { label: "Depth-6 Error Floor", value: "2.92058%" },
+      { label: "Audited Quota Cap", value: "0.205% err @ 49.9%" }
+    ]
+  },
+  {
+    id: "kai-inference",
+    code: "[03] AI RUNTIME · SIMD / GEMM",
+    title: "CPU Inference Engine & 2-Bit Ternary ResNet-50",
+    category: "ai",
+    categories: ["systems", "ai"],
+    badge: "C++ · AVX2 / AMX",
+    metric: "2.0x FASTER THAN ONNX · +34 TOK/S",
+    summary:
+      "CPU-optimized C++ shared inference library with Python bindings, tiled GEMM micro-kernels using AVX2/AMX intrinsics, and a 2-bit ternary quantized ResNet-50 engine outperforming ONNX Runtime by 2x.",
+    actionLabel: "Inspect Specs",
     github: "https://github.com/DebasisX/inference_engine",
     secondaryLink: "https://github.com/DebasisX/fastest-ternary-resnet-inference",
     secondaryLabel: "Ternary ResNet Repo",
+    tech: ["C++17/20", "AVX2", "Intel AMX", "OpenMP", "Tiled GEMM", "Python CTypes"],
     architecture: [
-      "64-byte aligned tensor arenas with explicit software prefetching (_mm_prefetch)",
-      "Register-blocked micro-kernels utilizing AVX2 FMA & Intel AMX tile instructions",
-      "2-bit ternary quantization packing weights to slash memory bandwidth bottlenecks",
-      "Zero-copy C ABI bridge exposing bare-metal C++ execution directly to Python"
+      "64-byte aligned tensor arenas with explicit software prefetching (_mm_prefetch) and cache-blocked tiling.",
+      "Register-blocked micro-kernels utilizing AVX2 FMA and Intel AMX tile instructions (+34 tok/s gain in KAI).",
+      "2-bit ternary weight packing slashes DRAM bandwidth bottlenecks, doubling ResNet-50 throughput over ONNX Runtime.",
+      "Zero-copy C ABI bridge exposing bare-metal C++ execution directly to Python workloads."
+    ],
+    metrics: [
+      { label: "Ternary ResNet-50", value: "2.0x vs ONNX" },
+      { label: "KAI GEMM Gain", value: "+34+ tok/s" },
+      { label: "ICX Compiler Lift", value: "4.0x speedup" },
+      { label: "Weight Precision", value: "2-bit Ternary" }
     ]
   },
   {
     id: "custom-stl",
-    title: "High-Performance x86 SIMD Data Structures",
-    domain: "systems",
-    domainLabel: "BARE METAL · C / x86 ASM",
-    metric: "300% Gain Over C++ STL · 4x AVX2",
+    code: "[04] BARE METAL · C & x86 ASM",
+    title: "My-C-STL: x86 SIMD Data Structures",
+    category: "systems",
+    categories: ["systems"],
+    badge: "C · x86 ASM",
+    metric: "300% > STD::VECTOR · 4x AVX2",
     summary:
-      "Header-first C & x86 Assembly data structures library featuring an AVX2-accelerated dynamic vector outperforming std::vector by 300%, alongside generic DFS, cycle detection, and Dijkstra graph engines.",
-    tech: ["C", "x86 Assembly", "AVX2 Intrinsics", "Memory Alignment", "Graph Algorithms"],
+      "Header-first C and x86 Assembly container library featuring an AVX2-accelerated dynamic vector outperforming C++ std::vector by 300%, paired with generic DFS, cycle detection, and Dijkstra graph engines.",
+    actionLabel: "Inspect Specs",
     github: "https://github.com/DebasisX/My-C-STL",
+    tech: ["C", "x86 Assembly", "AVX2 Intrinsics", "64B Alignment", "Graph Algorithms"],
     architecture: [
-      "Geometric cache-line aligned allocator minimizing reallocations and page faults",
-      "256-bit YMM register bulk copy, fill, and SIMD scan routines via x86 intrinsics",
-      "Type-erased generic C macros & void-stride containers (#include \"vector.h\", \"graph.h\")",
-      "Benchmarked 300% throughput gain vs GCC/MSVC std::vector & 4x speedup on vector ops"
+      "Cache-line aligned geometric allocator minimizing reallocations and TLB misses.",
+      "256-bit YMM register bulk copy, fill, and vectorized scan routines implemented directly with x86 intrinsics.",
+      "Zero-overhead header-only generic C macros (#include \"vector.h\", \"ll.h\", \"graph.h\").",
+      "Benchmarked at 300% throughput gain over standard C++ std::vector with 4x speedup on SIMD vector ops."
+    ],
+    metrics: [
+      { label: "vs std::vector", value: "300% faster" },
+      { label: "AVX2 Vector Ops", value: "4.0x boost" },
+      { label: "Register Width", value: "256-bit YMM" },
+      { label: "Integration", value: "Header-only C" }
     ]
   },
   {
     id: "linux-usb",
-    title: "Multithreaded Linux Kernel USB Driver",
-    domain: "systems",
-    domainLabel: "KERNEL · C / DMA / IRQ",
-    metric: "232.5 MB/s Sustained · +25% CPU Eff.",
+    code: "[05] KERNEL · C / DMA / IRQ",
+    title: "Multithreaded Linux Kernel USB DMA Driver",
+    category: "systems",
+    categories: ["systems"],
+    badge: "LINUX KERNEL",
+    metric: "232.5 MB/S SUSTAINED · +25% CPU EFF.",
     summary:
-      "Production-grade Linux kernel USB device driver engineered with a lock-minimized multithreaded producer-consumer pipeline, hardware interrupt handling, and zero-copy DMA transfers.",
-    tech: ["C", "Linux Kernel", "DMA Transfers", "Interrupts", "Multithreading"],
+      "Production-grade Linux kernel USB device driver built around a lock-minimized multithreaded producer-consumer ring, top-half hardware interrupt handling, and zero-copy scatter-gather DMA transfers.",
+    actionLabel: "Inspect Specs",
     github: "https://github.com/DebasisX",
+    tech: ["C", "Linux Kernel", "Scatter-Gather DMA", "IRQ Handling", "Multithreading"],
     architecture: [
-      "Asynchronous URB ring submission decoupling top-half IRQ handlers from worker threads",
-      "Direct Memory Access (DMA) scatter-gather buffers bypassing redundant user-kernel copies",
-      "Producer-consumer synchronization cutting CPU contention by 25% under saturation",
-      "Sustained 232.5 MB/s deterministic bulk transfer throughput in stress benchmarks"
-    ]
-  },
-  {
-    id: "b2s-platform",
-    title: "B2S — Brands to Stores SaaS Platform",
-    domain: "fullstack",
-    domainLabel: "FOUNDER · FULL-STACK + ML",
-    metric: "18k+ LOC · +35% Sales · +40% Profit",
-    summary:
-      "End-to-end B2B logistics & commerce SaaS linking manufacturers and retailers with live inventory sync, Redis-backed WebSocket chat, and XGBoost/NLTK demand recommendation dashboards.",
-    tech: ["Django REST", "React.js", "MongoDB", "Redis", "WebSockets", "XGBoost", "Vercel"],
-    github: "https://github.com/DebasisX/b2s",
-    live: "https://b2s-six.vercel.app",
-    architecture: [
-      "18,000+ lines of modular Django REST + React architecture deployed via Vercel CI/CD",
-      "Django Channels + Redis low-latency pub/sub messaging & hot-query response caching",
-      "XGBoost predictive demand forecasting + NLTK NLP recommendations driving +40% client profit",
-      "Role-isolated multi-tenant inventory ledger connecting supply nodes in real time"
+      "Asynchronous URB ring submission decoupling top-half IRQ handlers from bottom-half worker threads.",
+      "Zero-copy scatter-gather DMA buffers bypassing redundant user-kernel memory copies.",
+      "Contention-minimized producer-consumer synchronization improving CPU utilization by 25% under saturation.",
+      "Sustained 232.5 MB/s deterministic bulk throughput in high-load stress benchmarks."
+    ],
+    metrics: [
+      { label: "Bulk Throughput", value: "232.5 MB/s" },
+      { label: "CPU Utilization", value: "+25% efficiency" },
+      { label: "Transfer Path", value: "Zero-copy DMA" },
+      { label: "Execution Ring", value: "Linux Kernel" }
     ]
   },
   {
     id: "hyperspace-ml",
-    title: "Hyperspace Classification Algorithm",
-    domain: "ai",
-    domainLabel: "ML RESEARCH · ALGORITHMS",
-    metric: "99.4% Acc · 50x Faster Than SVM",
+    code: "[06] ML RESEARCH · ALGORITHMS",
+    title: "Hyperspace O(n log n) Classification Model",
+    category: "research",
+    categories: ["research", "ai"],
+    badge: "ALGORITHMS · ML",
+    metric: "99.4% ACC · 50x FASTER THAN SVM",
     summary:
-      "Novel adaptive hierarchical classifier using O(n log n) dynamic feature-space partitioning—running 10% faster than k-NN at 99.4% accuracy and 50x faster at inference than SVMs on 50D datasets.",
-    tech: ["Python", "NumPy", "Scikit-learn", "O(n log n) Partitioning", "Vectorization"],
+      "Adaptive hierarchical classifier using O(n log n) dynamic feature-space partitioning—running 10% faster than k-NN at 99.4% accuracy and 50x faster at inference than RBF-SVMs on 50-dimensional datasets.",
+    actionLabel: "View Derivation",
     github: "https://github.com/DebasisX/ML-Model-for-Hyperspace-Classification",
+    tech: ["Python", "NumPy", "Scikit-learn", "O(n log n) Partitioning", "Vectorization"],
     architecture: [
-      "Dynamic hyper-rectangular bounding & hierarchical range trees in O(n log n) build complexity",
-      "Eliminates O(n·d) brute-force distance sweeps required by classic k-Nearest Neighbors",
-      "99.4% accuracy on benchmark sets (10% faster than k-NN) & 50x faster inference vs RBF-SVM",
-      "Pure NumPy vectorized hyperplane evaluation for cache-friendly batch predictions"
+      "Dynamic hyper-rectangular bounding and hierarchical range trees constructed in O(n log n) time.",
+      "Replaces O(n*d) brute-force distance sweeps of classic k-Nearest Neighbors with localized cell lookups.",
+      "99.4% accuracy on standard benchmarks (10% faster than k-NN) and 71.6% accuracy on 50D datasets at 50x SVM inference speed.",
+      "Pure NumPy vectorized hyperplane evaluation for cache-friendly batch predictions."
+    ],
+    metrics: [
+      { label: "Benchmark Accuracy", value: "99.4%" },
+      { label: "vs RBF-SVM (50D)", value: "50x faster" },
+      { label: "vs k-NN Speed", value: "+10% faster" },
+      { label: "Build Complexity", value: "O(n log n)" }
+    ]
+  },
+  {
+    id: "b2s-platform",
+    code: "[07] FULL-STACK & ML · FOUNDER",
+    title: "B2S — Brands to Stores SaaS Platform",
+    category: "fullstack",
+    categories: ["fullstack", "ai"],
+    badge: "SAAS · 18K LOC",
+    metric: "+35% CLIENT SALES · +40% PROFIT",
+    summary:
+      "End-to-end B2B logistics and commerce platform linking manufacturers and retailers with live inventory sync, Redis-backed Django Channels WebSocket chat, and XGBoost/NLTK demand recommendation analytics.",
+    actionLabel: "Inspect Specs",
+    github: "https://github.com/DebasisX/b2s",
+    live: "https://b2s-six.vercel.app",
+    tech: ["Django REST", "React.js", "MongoDB", "Redis", "WebSockets", "XGBoost / NLTK"],
+    architecture: [
+      "18,000+ lines of modular Django REST + React architecture deployed with Vercel CI/CD.",
+      "Django Channels + Redis low-latency pub/sub messaging and hot-query cache tier.",
+      "XGBoost demand forecasting and NLTK NLP recommendations lifting client sales by 35% and profits by 40%.",
+      "Multi-tenant inventory ledger synchronizing supply nodes in real time."
+    ],
+    metrics: [
+      { label: "Codebase Scale", value: "18,000+ LOC" },
+      { label: "Client Sales Lift", value: "+35%" },
+      { label: "Client Profit Lift", value: "+40%" },
+      { label: "Realtime Bus", value: "Redis + WS" }
     ]
   },
   {
     id: "offlet",
-    title: "Offlet — Cryptographic Offline Wallet",
-    domain: "fullstack",
-    domainLabel: "CRYPTOGRAPHY · FINTECH",
-    metric: "Dual-HMAC Offline P2P Ledger",
+    code: "[08] CRYPTOGRAPHY · PROTOCOL",
+    title: "Offlet — Offline Dual-HMAC Digital Wallet",
+    category: "fullstack",
+    categories: ["fullstack", "systems"],
+    badge: "CRYPTO · P2P",
+    metric: "DUAL-HMAC OFFLINE QR LEDGER",
     summary:
-      "Offline-first digital transaction protocol converting balances into tamper-proof dual-signature HMAC tokens transferable over QR codes with receiver binding, expiry, and double-spend prevention.",
-    tech: ["Python", "Flask", "HMAC-SHA256", "QR Protocol", "Encrypted Storage"],
+      "Offline-first transaction protocol converting balances into tamper-evident dual-signature HMAC tokens exchanged over QR codes with receiver binding, TTL expiry, and deterministic double-spend prevention.",
+    actionLabel: "Inspect Specs",
     github: "https://github.com/DebasisX/offlet",
+    tech: ["Python", "Flask", "HMAC-SHA256", "QR Protocol", "Encrypted Local Store"],
     architecture: [
-      "Dual-signature HMAC token minting binding sender nonce, receiver ID, and TTL window",
-      "Air-gapped peer-to-peer QR payload exchange with encrypted local device storage",
-      "Deterministic monotonic counter & online reconciliation ledger preventing replay/double-spend",
-      "Designed for zero-connectivity zones with atomic state sync upon network restoration"
+      "Dual-signature HMAC token minting binding sender nonce, receiver identity, and expiry window.",
+      "Air-gapped peer-to-peer QR payload transfer backed by encrypted on-device storage.",
+      "Monotonic counters and atomic online reconciliation ledger preventing replay and double-spend.",
+      "Designed for zero-connectivity environments with deterministic synchronization on reconnect."
+    ],
+    metrics: [
+      { label: "Signature Scheme", value: "Dual HMAC-SHA256" },
+      { label: "Transport Layer", value: "Air-gapped QR" },
+      { label: "Replay Defense", value: "Monotonic Nonce" },
+      { label: "Connectivity", value: "Offline-first" }
     ]
   },
   {
     id: "kira-rag",
-    title: "KIRA — KIIT Intelligent RAG Assistant",
-    domain: "ai",
-    domainLabel: "GEN-AI · RAG / DOCKER",
-    metric: "Mistral-7B + FAISS · -15% Downtime",
+    code: "[09] GEN-AI · RAG & SECURITY",
+    title: "KIRA — KIIT Local RAG Assistant",
+    category: "ai",
+    categories: ["ai", "fullstack"],
+    badge: "MISTRAL-7B · FAISS",
+    metric: "LOCAL RAG · -15% DOWNTIME",
     summary:
-      "24/7 university academic and administrative RAG assistant powered by FAISS dense vector retrieval and local Mistral-7B via Ollama, hardened with OTP auth, CSRF protection, and Docker.",
-    tech: ["Flask", "Mistral-7B", "Ollama", "FAISS", "MongoDB", "Docker"],
+      "24/7 academic and administrative RAG assistant backed by FAISS dense vector indexing and local Mistral-7B inference via Ollama, hardened with email OTP verification, CSRF middleware, and Docker.",
+    actionLabel: "Inspect Specs",
     github: "https://github.com/DebasisX/KIRA-KIIT",
+    tech: ["Flask", "Mistral-7B", "Ollama", "FAISS", "MongoDB", "Docker"],
     architecture: [
-      "Sub-second semantic chunk retrieval over institutional knowledge bases via FAISS indexes",
-      "Local quantized Mistral-7B inference through Ollama eliminating external API data leakage",
-      "Session security hardened with email OTP verification and strict CSRF token middleware",
-      "Automated edge-case regression suite & Dockerized service cutting downtime by 15%"
+      "Sub-second semantic chunk retrieval across institutional knowledge corpora via FAISS indexes.",
+      "Local quantized Mistral-7B execution through Ollama avoiding external API data leakage.",
+      "Hardened session layer with email OTP verification and strict CSRF protection.",
+      "Automated edge-case regression suite and Docker containerization reducing service downtime by 15%."
+    ],
+    metrics: [
+      { label: "Downtime Delta", value: "-15%" },
+      { label: "Model Backend", value: "Mistral-7B Local" },
+      { label: "Vector Index", value: "FAISS Dense" },
+      { label: "Deployment", value: "Dockerized" }
     ]
   },
   {
     id: "ceazy-os",
+    code: "[10] OS & COMPILERS · ASM / DSL",
     title: "Ceazy x86 OS & ResLan Compiler DSL",
-    domain: "systems",
-    domainLabel: "OS & COMPILERS · ASM / PY",
-    metric: "Custom Bootloader · FS · DSL",
+    category: "systems",
+    categories: ["systems"],
+    badge: "x86 OS · COMPILER",
+    metric: "CUSTOM BOOTLOADER · FS · PDF DSL",
     summary:
-      "Low-level operating system experiment in x86 Assembly featuring a custom terminal and filesystem, paired with ResLan—a domain-specific language compiling declarative source into pixel-exact PDFs.",
-    tech: ["x86 Assembly", "C", "Bootloader", "File System", "DSL Parser"],
+      "Bare-metal x86 Assembly operating system prototype featuring a custom filesystem and interactive terminal, paired with ResLan—a declarative domain-specific language compiling source into exact PDF layouts.",
+    actionLabel: "Inspect Specs",
     github: "https://github.com/DebasisX/Ceazy",
     secondaryLink: "https://github.com/DebasisX/ResLan",
     secondaryLabel: "ResLan DSL Repo",
+    tech: ["x86 Assembly", "C", "Bootloader", "File System", "Lexer / AST Compiler"],
     architecture: [
-      "Real-to-protected mode x86 Assembly bootstrap with BIOS/VGA text-mode interactive shell",
-      "Lightweight block table & directory entry primitives for bare-metal file persistence",
-      "ResLan lexer + layout AST compiler giving deterministic typographic control over PDF output"
-    ]
-  },
-  {
-    id: "debx-voice",
-    title: "DebX Voice AI & DecisionHub",
-    domain: "ai",
-    domainLabel: "MULTIMODAL AI · WEB TOOLS",
-    metric: "Real-Time Speech LLM + Rule Engine",
-    summary:
-      "Low-latency bidirectional voice interface enabling natural spoken conversations with Gemini (speech-in, speech-out + text), alongside DecisionHub—a live financial rule-builder on Vercel.",
-    tech: ["Python", "Gemini API", "Speech I/O", "JavaScript", "Vercel"],
-    github: "https://github.com/DebasisX/DebX",
-    live: "https://decision-hub.vercel.app",
-    architecture: [
-      "Streaming audio capture -> speech recognition -> LLM context -> synthesized voice loop",
-      "Hybrid voice + text transcript fallback designed for hands-free developer workflows",
-      "DecisionHub live web engine allowing analysts to compose dynamic rate-evaluation rules"
+      "x86 Assembly bootstrap transitioning to interactive VGA text-mode shell.",
+      "Minimal block table and directory primitives for bare-metal file persistence.",
+      "ResLan custom lexer and layout AST compiler providing deterministic typographic control over PDF output."
+    ],
+    metrics: [
+      { label: "OS Target", value: "Bare-metal x86" },
+      { label: "Subsystems", value: "Boot + FS + Shell" },
+      { label: "DSL Pipeline", value: "Lexer -> AST -> PDF" },
+      { label: "Repos", value: "Ceazy + ResLan" }
     ]
   }
 ];
 
-export const TIMELINE = [
+export const EXPERIENCE = [
   {
-    year: "AUG 2025 — PRESENT",
-    shortYear: "2025+",
+    period: "AUG 2025 — PRESENT",
+    tag: "AI RUNTIME",
     role: "C++ Developer (AI Runtime Optimization)",
     org: "Ziroh Labs · Kompact AI",
     location: "Bangalore, India",
-    type: "AI RUNTIME",
     points: [
-      "Engineered AVX2, AMX & SIMD GEMM kernels with Intel intrinsics inside the KAI runtime, boosting LLM inference by +34 tokens/sec.",
+      "Engineered hand-tuned AVX2, AMX, and SIMD GEMM kernels with Intel intrinsics inside the KAI runtime, increasing LLM inference throughput by +34 tokens/sec.",
       "Implemented 15+ AI model architectures from scratch in CPU-optimized C++ (Google Gemma, Apple OpenELM, Qwen3, Microsoft Phi).",
-      "Achieved a 4x performance boost on Intel ICX via cache-line alignment, software prefetching, loop unrolling & register blocking.",
-      "Architected NUMA-aware OpenMP parallelization and co-designed the KAI runtime interface with IIT researchers."
+      "Applied 64-byte alignment, software prefetching, loop unrolling, and register blocking for a 4.0x boost under the Intel ICX compiler.",
+      "Designed NUMA-aware OpenMP parallelization and co-designed the KAI runtime interface alongside IIT researchers."
     ]
   },
   {
-    year: "MAY 2025 — JUL 2026",
-    shortYear: "2025",
+    period: "MAY 2025 — JUL 2026",
+    tag: "FOUNDER / SAAS",
     role: "Founder & Full-Stack Developer",
     org: "B2S Platform (Brands to Stores)",
     location: "Kolkata, India",
-    type: "FOUNDER / SAAS",
     points: [
-      "Architected an 18,000+ LOC production SaaS linking manufacturers and retailers with live inventory & Vercel CI/CD.",
-      "Built Redis caching, WebSocket chat & XGBoost/NLTK ML analytics—lifting client sales by 35% and profits by 40%."
+      "Architected an 18,000+ LOC production SaaS linking manufacturers and retailers with live inventory sync and Vercel CI/CD.",
+      "Built Redis caching, WebSocket chat, and an XGBoost/NLTK analytics dashboard—lifting client sales by 35% and profits by 40%."
     ]
   },
   {
-    year: "MAR 2025 — PRESENT",
-    shortYear: "2025",
+    period: "MAR 2025 — PRESENT",
+    tag: "LEADERSHIP",
     role: "Development Team Lead",
     org: "UiPath Community KIIT",
     location: "Bhubaneswar, India",
-    type: "LEADERSHIP",
     points: [
-      "Spearheading AI automation engineering builds, technical workshops, and national hackathon squads across KIIT."
+      "Leading engineering builds, AI automation initiatives, technical workshops, and national hackathon squads across KIIT."
     ]
   },
   {
-    year: "MAY 2024 — JUL 2024",
-    shortYear: "2024",
+    period: "MAY 2024 — JUL 2024",
+    tag: "OPEN SOURCE",
     role: "Open-Source Contributor (Level 3)",
     org: "GirlScript Summer of Code (GSSoC)",
     location: "Remote",
-    type: "OPEN SOURCE",
     points: [
-      "Delivered high-complexity Level-3 backend/systems pull requests and containerized multi-service apps using Docker."
+      "Delivered Level-3 backend and systems pull requests and containerized multi-service applications with Docker."
     ]
   },
   {
-    year: "APR 2023 — OCT 2023",
-    shortYear: "2023",
+    period: "APR 2023 — OCT 2023",
+    tag: "COMMUNITY",
     role: "Community Manager",
     org: "Code Social",
     location: "Remote",
-    type: "COMMUNITY",
     points: [
-      "Mentored 5,000+ early-career developers and orchestrated technical sprints, growing active participation by 15%."
+      "Mentored 5,000+ developers and coordinated technical sprints, increasing active community participation by 15%."
     ]
   },
   {
-    year: "AUG 2022 — SEP 2026",
-    shortYear: "2022–26",
+    period: "AUG 2022 — SEP 2026",
+    tag: "EDUCATION",
     role: "B.Tech in Computer Science & Engineering",
     org: "Kalinga Institute of Industrial Technology (KIIT)",
     location: "Bhubaneswar, Odisha",
-    type: "EDUCATION",
     points: [
-      "CGPA: 8.38 / 10.0 · AIR 1644 (Top 1.6% among 100,000+ entrance applicants). Deep focus on OS kernels, compilers, algorithms & ML."
+      "CGPA: 8.38 / 10.0 · KIITEE AIR 1644 (Top 1.6% among 100,000+ applicants). Focus on OS internals, compilers, algorithms, and ML."
     ]
   }
 ];
 
-export const GEMM_MODES = {
-  scalar: {
-    id: "scalar",
-    label: "01. Naive Scalar C++ (-O2)",
-    tokPerSec: 12.4,
-    speedup: "1.0x Baseline",
-    cacheHit: "41.2% L1D",
-    simdWidth: "64-bit Scalar",
-    numaTraffic: "High Cross-Node",
-    color: "#64748b",
-    stepDelay: 95,
-    modeType: "scalar",
-    code: `// Naive triple-loop GEMM: cache thrashing on B[k][j]
-for (int i = 0; i < M; ++i)
-  for (int j = 0; j < N; ++j)
-    for (int k = 0; k < K; ++k)
-      C[i * N + j] += A[i * K + k] * B[k * N + j];`
+export const CAPABILITIES = [
+  {
+    group: "LANGUAGES",
+    items: "C++ (17 / 20 / 23) · C · x86 Assembly · Python · Java · SQL"
   },
-  openmp: {
-    id: "openmp",
-    label: "02. Cache-Tiled + OpenMP NUMA",
-    tokPerSec: 29.8,
-    speedup: "2.4x Speedup",
-    cacheHit: "86.7% L1D/L2",
-    simdWidth: "128/256-bit Auto",
-    numaTraffic: "Socket-Pinned",
-    color: "#ff5533",
-    stepDelay: 52,
-    modeType: "tiled",
-    code: `// NUMA-pinned OpenMP + L1/L2 cache-blocked micro-tiles
-#pragma omp parallel for schedule(dynamic) proc_bind(close)
-for (int i0 = 0; i0 < M; i0 += BM)
-  for (int k0 = 0; k0 < K; k0 += BK)
-    for (int j0 = 0; j0 < N; j0 += BN)
-      micro_tile_kernel(&A[i0*K+k0], &B[k0*N+j0], &C[i0*N+j0]);`
+  {
+    group: "SILICON & ACCELERATORS",
+    items: "AVX2 · AVX-512 · VNNI · Intel AMX · ARM NEON / SVE2 · CUDA (Graphs / TP) · Vulkan · OpenCL · ROCm · Metal · Hexagon HTP"
   },
-  kai_amx: {
-    id: "kai_amx",
-    label: "03. KAI Runtime: AVX2 + AMX + ICX",
-    tokPerSec: 46.8,
-    speedup: "4.0x ICX (+34.4 tok/s)",
-    cacheHit: "98.4% L1D Hit",
-    simdWidth: "512b / AMX Tile",
-    numaTraffic: "Zero Cross-Socket",
-    color: "#00f0ff",
-    stepDelay: 22,
-    modeType: "amx",
-    code: `// Hand-tuned AVX2/AMX register blocking + L1 prefetch (KAI)
-_mm_prefetch((const char*)&A[idx + 64], _MM_HINT_T0);
-__m256 va = _mm256_load_ps(&A_aligned[k]);      // 64B aligned
-__m256 vb = _mm256_broadcast_ss(&B_packed[k]);
-vc0 = _mm256_fmadd_ps(va, vb, vc0);             // +34+ tok/sec`
+  {
+    group: "AI RUNTIMES & ML",
+    items: "dreX_AI · KAI Runtime · PagedAttention · Speculative Decoding · PyTorch · TensorFlow · Scikit-learn · XGBoost · FAISS · RAG"
+  },
+  {
+    group: "THEORY & STATISTICS",
+    items: "Ancestral Reconstruction · JC69 MLE · Selective Inference · Martingale Calibration · Hoeffding Bounds · LDPC Coding"
+  },
+  {
+    group: "SYSTEMS & WEB",
+    items: "Linux Kernel Drivers · DMA & IRQ · NUMA OpenMP · Intel ICX · CMake · Docker · Django REST · Flask · React · Redis · MongoDB"
   }
-};
+];
 
 export const ACHIEVEMENTS = [
   {
     metric: "AIR 650",
     badge: "TOP 0.3%",
     title: "CodeKaze 2024",
-    detail: "Ranked 650th All-India out of 200,000+ engineers in India's flagship coding championship."
+    detail: "650th All-India among 200,000+ engineers."
   },
   {
     metric: "3RD PLACE",
     badge: "PODIUM",
     title: "Hack-a-Bot 2024",
-    detail: "Built an AI-powered Resume Ranker in UiPath Studio using precision-recall metric optimization."
+    detail: "AI Resume Ranker with precision-recall optimization."
   },
   {
     metric: "#2330",
     badge: "GLOBAL",
     title: "LeetCode Contests",
-    detail: "Global Rank #2330 (Weekly) & #3668 (Bi-Weekly) — handle: IncinerateX."
+    detail: "Global #2330 Weekly & #3668 Bi-Weekly (@IncinerateX)."
   },
   {
     metric: "AIR 1644",
     badge: "TOP 1.6%",
     title: "KIITEE Entrance",
-    detail: "Top 1.6% nationwide among 100,000+ candidates entering B.Tech CSE at KIIT."
+    detail: "Top 1.6% nationwide among 100,000+ candidates."
   }
 ];
 
@@ -489,18 +515,18 @@ export const CERTIFICATIONS = [
     issuer: "HARVARD UNIVERSITY",
     code: "CS50x",
     name: "Introduction to Computer Science",
-    score: "100% Score · 20 Projects Completed"
+    score: "100% Score · 20 Projects"
   },
   {
     issuer: "HARVARD UNIVERSITY",
     code: "CS50AI",
-    name: "Introduction to Artificial Intelligence with Python",
-    score: "92.5% Score · 10 AI Projects Completed"
+    name: "Artificial Intelligence with Python",
+    score: "92.5% Score · 10 Projects"
   },
   {
     issuer: "IBM",
     code: "DEVOPS PRO",
-    name: "IBM DevOps & Software Engineering Professional Certificate",
+    name: "DevOps & Software Engineering Professional Certificate",
     score: "Containers · CI/CD · Microservices · Linux"
   }
 ];

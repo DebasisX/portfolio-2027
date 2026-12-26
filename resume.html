@@ -3,20 +3,23 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Debasis Sikdar — Resume (C++ Performance Engineer · AI Runtime)</title>
+    <title>Debasis Sikdar — Resume (C++ AI Runtime Engineer &amp; Researcher)</title>
     <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;600;700&family=Instrument+Serif&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=Space+Mono:wght@400;700&display=swap"
       rel="stylesheet"
     />
     <style>
       :root {
-        --ink: #111827;
-        --muted: #374151;
-        --crimson: #8b1e24;
-        --rule: #9ca3af;
+        --surface: #fcfcfc;
+        --surface-low: #f3f0ef;
+        --ink: #1c1b1b;
+        --muted: #5f5e5e;
+        --crimson: #990112;
+        --outline: #c8c6c5;
+        --outline-strong: #1c1b1b;
       }
       * {
         box-sizing: border-box;
@@ -24,11 +27,11 @@
         padding: 0;
       }
       body {
-        background: #090d16;
+        background: var(--surface-low);
         color: var(--ink);
         font-family: "Newsreader", Georgia, "Times New Roman", serif;
         padding: 4.5rem 1rem 3rem;
-        line-height: 1.38;
+        line-height: 1.3;
       }
       .toolbar {
         position: fixed;
@@ -36,193 +39,313 @@
         left: 0;
         right: 0;
         height: 54px;
-        background: rgba(9, 13, 22, 0.92);
-        backdrop-filter: blur(10px);
-        border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+        background: var(--surface);
+        border-bottom: 1px solid var(--outline-strong);
         display: flex;
         align-items: center;
         justify-content: space-between;
         padding: 0 1.5rem;
-        font-family: "JetBrains Mono", monospace;
-        font-size: 0.76rem;
+        font-family: "Space Mono", monospace;
+        font-size: 0.75rem;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
         z-index: 20;
+      }
+      .toolbar-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
       }
       .toolbar a,
       .toolbar button {
-        color: #f1f5f9;
+        color: var(--ink);
         text-decoration: none;
-        background: rgba(0, 240, 255, 0.12);
-        border: 1px solid rgba(0, 240, 255, 0.4);
+        background: var(--surface);
+        border: 1px solid var(--outline-strong);
         padding: 6px 14px;
-        border-radius: 4px;
+        border-radius: 0;
         cursor: pointer;
         font-family: inherit;
         font-size: inherit;
+        letter-spacing: inherit;
+        text-transform: inherit;
+        transition: background-color 120ms ease-out, color 120ms ease-out;
       }
       .toolbar a:hover,
       .toolbar button:hover {
-        background: #00f0ff;
-        color: #060911;
+        background: #000000;
+        color: #ffffff;
+      }
+      .toolbar .btn-crimson {
+        background: var(--crimson);
+        border-color: var(--crimson);
+        color: #ffffff;
+        border-radius: 9999px;
+      }
+      .toolbar .btn-crimson:hover {
+        background: #000000;
+        border-color: #000000;
       }
       .sheet {
-        max-width: 820px;
+        max-width: 860px;
         margin: 0 auto;
         background: #ffffff;
-        padding: 38px 46px;
-        box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
-        border-radius: 3px;
+        border: 1px solid var(--outline-strong);
+        padding: 28px 36px;
       }
       header {
         text-align: center;
-        margin-bottom: 12px;
+        margin-bottom: 8px;
+        padding-bottom: 7px;
+        border-bottom: 1px solid var(--outline);
       }
       h1 {
-        font-size: 2rem;
-        font-weight: 700;
-        letter-spacing: 0.04em;
-        color: #000;
+        font-family: "Instrument Serif", Georgia, serif;
+        font-size: 2.15rem;
+        font-weight: 400;
+        letter-spacing: -0.02em;
+        color: var(--crimson);
+        line-height: 1.02;
       }
       .subtitle {
-        font-size: 1.05rem;
+        font-family: "Commissioner", sans-serif;
+        font-size: 0.9rem;
         font-weight: 600;
-        margin: 2px 0 5px;
+        margin: 2px 0 3px;
+        color: var(--ink);
       }
       .contact-row {
-        font-size: 0.88rem;
+        font-size: 0.8rem;
         color: var(--muted);
       }
       .contact-row a {
-        color: #111827;
+        color: var(--ink);
         text-decoration: underline;
+        text-underline-offset: 2px;
       }
       section {
-        margin-top: 11px;
+        margin-top: 8px;
       }
       h2 {
-        font-family: "Inter", sans-serif;
-        font-size: 0.78rem;
+        font-family: "Space Mono", monospace;
+        font-size: 0.69rem;
         font-weight: 700;
         letter-spacing: 0.08em;
         text-transform: uppercase;
         color: var(--crimson);
-        border-bottom: 1px solid var(--rule);
+        border-bottom: 1px solid var(--outline-strong);
         padding-bottom: 2px;
-        margin-bottom: 6px;
+        margin-bottom: 4.5px;
       }
       .skills-block p {
-        font-size: 0.92rem;
-        margin-bottom: 3px;
+        font-size: 0.81rem;
+        margin-bottom: 1.5px;
       }
       .entry {
-        margin-bottom: 8px;
+        margin-bottom: 5.5px;
+        break-inside: avoid;
       }
       .entry-head {
         display: flex;
         justify-content: space-between;
-        font-size: 0.96rem;
+        align-items: baseline;
+        gap: 12px;
+        font-size: 0.86rem;
         font-weight: 700;
+      }
+      .entry-head > span:last-child {
+        white-space: nowrap;
+        flex-shrink: 0;
+        font-size: 0.8rem;
       }
       .entry-sub {
         display: flex;
         justify-content: space-between;
+        gap: 12px;
         font-style: italic;
-        font-size: 0.9rem;
+        font-size: 0.8rem;
         color: var(--muted);
-        margin-bottom: 3px;
+        margin-bottom: 2px;
+      }
+      .repo-link {
+        color: var(--crimson);
+        text-decoration: none;
+        font-family: "Space Mono", monospace;
+        font-size: 0.66rem;
+        font-weight: 400;
+        margin-left: 4px;
+      }
+      .repo-link:hover {
+        text-decoration: underline;
       }
       ul {
-        padding-left: 18px;
+        padding-left: 15px;
       }
       li {
-        font-size: 0.91rem;
-        margin-bottom: 2.5px;
+        font-size: 0.805rem;
+        margin-bottom: 1.5px;
       }
       .cert-row {
         display: flex;
         justify-content: space-between;
-        font-size: 0.91rem;
-        margin-bottom: 2.5px;
+        gap: 12px;
+        font-size: 0.8rem;
+        margin-bottom: 1.5px;
+      }
+      @page {
+        size: A4;
+        margin: 6.5mm 9mm;
       }
       @media print {
+        html {
+          font-size: 13.1px;
+        }
         body {
-          background: #fff;
+          background: #ffffff;
           padding: 0;
+          line-height: 1.25;
+        }
+        section {
+          margin-top: 6.5px;
         }
         .toolbar {
           display: none;
         }
         .sheet {
-          box-shadow: none;
+          border: none;
           max-width: 100%;
-          padding: 18px 24px;
+          padding: 0;
         }
       }
       @media (max-width: 640px) {
         .sheet {
-          padding: 22px 18px;
+          padding: 20px 16px;
         }
         .entry-head,
         .entry-sub,
         .cert-row {
           flex-direction: column;
+          gap: 2px;
         }
       }
     </style>
   </head>
   <body>
     <div class="toolbar">
-      <a href="./index.html">← BACK TO PORTFOLIO</a>
-      <button type="button" onclick="window.print()">PRINT / SAVE AS PDF</button>
+      <a href="./index.html">← Back to Portfolio</a>
+      <div class="toolbar-actions">
+        <a href="./assets/Debasis_Sikdar_Resume.pdf" download>Download PDF</a>
+        <button type="button" class="btn-crimson" onclick="window.print()">Print / Save PDF</button>
+      </div>
     </div>
 
     <article class="sheet">
       <header>
-        <h1>DEBASIS SIKDAR</h1>
-        <div class="subtitle">C++ Performance Engineer (AI Runtime)</div>
+        <h1>Debasis Sikdar</h1>
+        <div class="subtitle">C++ Performance Engineer (AI Runtime) · Systems Architect · Researcher</div>
         <div class="contact-row">
+          <a href="https://debasis-sikdar.vercel.app" target="_blank" rel="noopener">debasis-sikdar.vercel.app</a>
+          &nbsp;|&nbsp;
           <a href="https://github.com/DebasisX" target="_blank" rel="noopener">github.com/DebasisX</a>
           &nbsp;|&nbsp;
-          <a href="https://www.linkedin.com/in/debasis-sikdar-4a197b25a/" target="_blank" rel="noopener">
-            linkedin.com/in/debasis-sikdar-4a197b25a
-          </a>
+          <a href="https://www.linkedin.com/in/debasis-sikdar-4a197b25a/" target="_blank" rel="noopener">linkedin.com/in/debasis-sikdar</a>
           &nbsp;|&nbsp;
-          <a href="https://leetcode.com/u/IncinerateX" target="_blank" rel="noopener">
-            leetcode.com/u/IncinerateX
-          </a>
+          <a href="https://leetcode.com/u/IncinerateX" target="_blank" rel="noopener">leetcode.com/u/IncinerateX</a>
         </div>
         <div class="contact-row">
-          Bangalore, India 560083 &nbsp;|&nbsp;
+          Bangalore &amp; Kolkata, India &nbsp;|&nbsp;
           <a href="mailto:debasis.sikder123@gmail.com">debasis.sikder123@gmail.com</a>
         </div>
       </header>
 
       <section class="skills-block">
         <h2>Technical Skills</h2>
-        <p><strong>Languages:</strong> C++, C, x86 Assembly, Python, Java, SQL</p>
+        <p><strong>Languages:</strong> C++ (17/20/23), C, x86 Assembly, Python, Java, SQL</p>
         <p>
-          <strong>Performance Engineering:</strong> AVX2, AMX, SIMD intrinsics, GEMM kernels, OpenMP,
-          NUMA-aware parallelization, cache blocking and tiling, memory alignment, prefetching, loop
-          unrolling, register blocking, thread affinity, Intel ICX compiler
+          <strong>Silicon &amp; Performance:</strong> AVX2, AVX-512, VNNI, Intel AMX, ARM NEON/SVE2, CUDA
+          (Graphs, Multi-GPU TP), Vulkan, OpenCL, ROCm/HIP, Metal, Hexagon HTP, GEMM Kernels, NUMA-Aware
+          OpenMP, Cache Blocking, Prefetching, Intel ICX
         </p>
         <p>
-          <strong>AI / ML:</strong> KAI runtime, AI model architectures, PyTorch, TensorFlow, Scikit-learn,
-          XGBoost, NLTK, FAISS, RAG
+          <strong>AI Runtimes, ML &amp; Theory:</strong> dreX_AI, KAI Runtime, PagedAttention, Speculative
+          Decoding, PyTorch, TensorFlow, Scikit-learn, XGBoost, FAISS, RAG, Ancestral Reconstruction, JC69
+          MLE, Selective Inference, Martingale Calibration, LDPC Codes
         </p>
         <p>
-          <strong>Systems and Tools:</strong> Linux, Linux kernel drivers, multithreading, Git, Docker,
-          CI/CD, system design
+          <strong>Systems &amp; Full-Stack:</strong> Linux Kernel Drivers, DMA &amp; IRQ, CMake, Docker,
+          CI/CD, Django REST, Flask, React.js, Redis, WebSockets, MongoDB, MySQL
         </p>
-        <p>
-          <strong>Web and Data:</strong> Django, Flask, REST APIs, React.js, MongoDB, MySQL, Redis,
-          WebSockets, HTML/CSS, Bootstrap
-        </p>
+      </section>
+
+      <section>
+        <h2>Flagship Research &amp; Systems</h2>
+        <div class="entry">
+          <div class="entry-head">
+            <span>
+              dreX_AI — Profile-Guided Heterogeneous CPU + GPU + NPU Inference Engine
+              <a class="repo-link" href="https://github.com/DebasisX/dreX_AI" target="_blank" rel="noopener">[DebasisX/dreX_AI]</a>
+            </span>
+            <span>C++23 · Zero Deps</span>
+          </div>
+          <ul>
+            <li>
+              Engineered a from-scratch C++23 runtime for LLMs (Qwen 2–3.8 Hybrid DeltaNet/MoE, Llama 3–4,
+              Gemma 1–3, DeepSeek MLA, Phi-3/4), VLMs (Qwen2/2.5-VL), and flow-matching diffusion
+              (Qwen-Image-2.1 DiT) with zero-copy mmap GGUF/Safetensors, PagedAttention, BF16/INT8/FP8/Q4_0
+              KV-cache, OpenAI-compatible <code>drex_serve</code>, C ABI, Python SDK, and Android APK.
+            </li>
+            <li>
+              Built <code>drex_probe</code> hardware profiler (schema v7), 10 s verified per-model
+              auto-tuner, and capacity-tiered heterogeneous planner cascading GPU → NPU → CPU with online
+              throttle re-balancing across dynamically loaded CPU/GPU/NPU backends.
+            </li>
+            <li>
+              <strong>Verified Dec 2026 benchmarks:</strong> ahead in <strong>207/207</strong> cases vs
+              <code>llama.cpp</code> b13333 on i7-1165G7 + Iris Xe (1–8 clients, up to 2.32×); ahead in
+              <strong>45/45</strong> workloads vs vLLM 0.19.1 on NVIDIA A100-80GB (1.55–1.70× decode);
+              <strong>88 wins, 11 ties, 0 losses</strong> on i7-13700HX + RTX 5050; <strong>48/59</strong>
+              wins on Snapdragon 8s Gen 4 (6,438 tok/s <code>pp512</code> on Hexagon NPU).
+            </li>
+          </ul>
+        </div>
+
+        <div class="entry">
+          <div class="entry-head">
+            <span>
+              bio-com-research — Ancestral Reconstruction from Related Copies
+              <a class="repo-link" href="https://github.com/DebasisX/bio-com-research" target="_blank" rel="noopener">[DebasisX/bio-com-research]</a>
+            </span>
+            <span>C++17 · Python · Theory</span>
+          </div>
+          <ul>
+            <li>
+              Implemented exact C++17 solvers (O(nm) independent-column uniqueness and tree-budget DP with
+              iterative deepening), verified across <strong>679,652</strong> exact checks (198,384 labeled
+              tree patterns), and proved a sharp complete-tree pointwise posterior error lower bound
+              (<strong>2.92058%</strong> depth-6 floor at p = 0.21; 2.92097% limit).
+            </li>
+            <li>
+              Developed an 8-group compressed streaming estimator (cutting founder-divergent miss rate from
+              100% majority vote to <strong>28.63%</strong> under 95% skew) and safeguarded Newton JC69 MLE
+              distance solver (4.663e-15 max discrepancy vs Brent), reducing deep-drift ECE from
+              <strong>6.654 pp → 0.744 pp</strong> across 128 paired streams.
+            </li>
+            <li>
+              Formulated martingale-calibrated selective prediction with a 64-column Hoeffding router
+              (misrouting ≤ 1.33e-9), achieving <strong>50.9%</strong> coverage at <strong>1.076%</strong>
+              overall and <strong>4.948%</strong> deep-stream error across 4,096 held-out streams
+              (<strong>0.205%</strong> overall error under audited 980/18 cap), plus (3,6) LDPC checkpoints
+              cutting noisy storage errors from 36.168% to <strong>1.403%</strong>.
+            </li>
+          </ul>
+        </div>
       </section>
 
       <section>
         <h2>Experience</h2>
         <div class="entry">
           <div class="entry-head">
-            <span>Ziroh Labs</span>
+            <span>Ziroh Labs (Kompact AI)</span>
             <span>Aug 2025 – Present</span>
           </div>
           <div class="entry-sub">
@@ -231,36 +354,24 @@
           </div>
           <ul>
             <li>
-              Engineered AVX2, AMX, and SIMD GEMM kernels with Intel intrinsics and integrated them into the
-              KAI runtime, improving inference speed by 34+ tokens/sec.
+              Engineered AVX2, AMX, and SIMD GEMM kernels with Intel intrinsics inside the KAI runtime,
+              increasing LLM inference throughput by <strong>+34 tokens/sec</strong>.
             </li>
             <li>
-              Implemented 15+ AI model architectures from scratch in CPU-optimized C++, including the Google
-              Gemma series, Apple OpenELM, Qwen3, and the Microsoft Phi series.
+              Implemented <strong>15+ AI model architectures</strong> from scratch in CPU-optimized C++
+              (Google Gemma, Apple OpenELM, Qwen3, Microsoft Phi) and achieved a <strong>4×</strong> boost
+              with Intel ICX via 64B alignment, prefetching, unrolling, and NUMA-aware OpenMP tiling.
             </li>
             <li>
-              Applied memory alignment, prefetching, loop unrolling, and register blocking for a 4x boost
-              with the ICX compiler.
-            </li>
-            <li>
-              Optimized OpenMP execution using dynamic scheduling, cache-blocked tiling, and thread affinity
-              management.
-            </li>
-            <li>
-              Developed NUMA-aware parallelization strategies and cache blocking for server-class CPUs,
-              keeping data local to each NUMA node to reduce cross-node memory traffic.
-            </li>
-            <li>
-              Co-designed the KAI runtime interface with IIT researchers to support performance and
-              experimentation.
+              Co-designed the KAI runtime interface with IIT researchers to support runtime experimentation.
             </li>
           </ul>
         </div>
 
         <div class="entry">
           <div class="entry-head">
-            <span>B2S Platform</span>
-            <span>May 2025 – July 2026</span>
+            <span>B2S Platform (Brands to Stores)</span>
+            <span>May 2025 – Jul 2026</span>
           </div>
           <div class="entry-sub">
             <span>Founder &amp; Full-Stack Developer</span>
@@ -268,49 +379,41 @@
           </div>
           <ul>
             <li>
-              Architected an end-to-end SaaS platform (18k+ LOC) linking manufacturers and retailers with
-              real-time inventory management and AI-powered analytics (Django REST APIs, React.js, MongoDB;
-              Vercel with CI/CD).
-            </li>
-            <li>
-              Implemented Redis caching, a WebSocket chat system, and an ML dashboard (XGBoost, NLTK,
-              recommendation systems), increasing client sales by 35% and profits by 40% in the logistics
-              market.
+              Architected an 18k+ LOC B2B SaaS platform (Django REST, React.js, MongoDB, Redis WebSockets,
+              Vercel CI/CD) with an XGBoost/NLTK analytics dashboard—lifting client sales by
+              <strong>35%</strong> and profits by <strong>40%</strong>.
             </li>
           </ul>
         </div>
       </section>
 
       <section>
-        <h2>Projects</h2>
+        <h2>Selected Engineering Projects</h2>
         <ul>
           <li>
-            <strong>Custom High-Performance Data Structures</strong> <em>(C, x86 Assembly, AVX2)</em>:
-            Engineered a vector implementation with x86 intrinsics, achieving a 300% performance gain over
-            C++ STL and a 4x boost with AVX2; also built a generic graph algorithms library (DFS, cycle
-            detection, Dijkstra).
+            <strong>CPU Inference Engine &amp; 2-Bit Ternary ResNet-50</strong>
+            <em>(C++, AVX2, AMX, OpenMP, Python)</em>: Shared tiled-GEMM inference engine and 2-bit ternary
+            ResNet-50 outperforming ONNX Runtime by <strong>2.0×</strong>.
           </li>
           <li>
-            <strong>Linux USB Driver</strong> <em>(C, Linux kernel, multithreading)</em>: Implemented a
-            production-grade USB driver with a multithreaded producer-consumer design, interrupt handling,
-            and DMA transfers; improved CPU utilization by 25% under high throughput and sustained 232.5 MB/s
-            in benchmarks.
+            <strong>My-C-STL — x86 SIMD Data Structures</strong> <em>(C, x86 Assembly, AVX2)</em>:
+            Cache-aligned dynamic vector achieving <strong>300%</strong> throughput gain over C++
+            <code>std::vector</code> and <strong>4×</strong> speedup with AVX2, plus generic graph library.
+          </li>
+          <li>
+            <strong>Multithreaded Linux Kernel USB Driver</strong> <em>(C, Linux Kernel, DMA, IRQ)</em>:
+            Producer-consumer USB driver with interrupt handling and scatter-gather DMA sustaining
+            <strong>232.5 MB/s</strong> with <strong>+25%</strong> CPU utilization efficiency.
           </li>
           <li>
             <strong>Hyperspace Classification Algorithm</strong> <em>(Python, NumPy, Scikit-learn)</em>:
-            Developed an adaptive classifier with O(n log n) feature-space partitioning, 10% faster than k-NN
-            at 99.4% accuracy; 71.6% accuracy on 50-feature data versus SVM's 79.2% with 50x faster
-            inference.
+            O(n log n) adaptive hierarchical classifier—10% faster than k-NN at 99.4% accuracy and
+            <strong>50×</strong> faster at inference than RBF-SVM on 50D datasets.
           </li>
           <li>
-            <strong>Offlet</strong> <em>(Python, Flask, Cryptography)</em>: Designed an offline digital
-            transaction system using dual-signature HMAC tokens with QR transfer, online redemption, expiry,
-            receiver binding, and double-spend prevention.
-          </li>
-          <li>
-            <strong>KIIT Intelligent Response Assistant</strong> <em>(Flask, Ollama, Docker)</em>: Built a
-            RAG chatbot (FAISS, Mistral-7B via Ollama) for 24/7 academic/admin support with OTP verification
-            and CSRF protection; automated edge-case testing cut downtime by 15%.
+            <strong>Offlet &amp; KIRA-KIIT</strong> <em>(Flask, HMAC-SHA256, Ollama, FAISS, Docker)</em>:
+            Dual-signature offline QR digital wallet with double-spend prevention; hardened local Mistral-7B
+            RAG assistant cutting institutional support downtime by 15%.
           </li>
         </ul>
       </section>
@@ -323,42 +426,22 @@
             <span>Aug 2022 – Sep 2026</span>
           </div>
           <div class="entry-sub">
-            <span>B.Tech in Computer Science &amp; Engineering | CGPA: 8.38/10</span>
+            <span>B.Tech in Computer Science &amp; Engineering | CGPA: 8.38 / 10.0</span>
             <span>Bhubaneswar, Odisha</span>
           </div>
         </div>
       </section>
 
       <section>
-        <h2>Achievements</h2>
-        <ul>
-          <li><strong>CodeKaze 2024:</strong> AIR 650 among 200,000+ participants (top 0.3%).</li>
-          <li>
-            <strong>Hack-a-Bot 2024:</strong> 3rd place for an AI-based resume ranker built with UiPath,
-            using precision-recall optimization.
-          </li>
-          <li>
-            <strong>LeetCode:</strong> Global ranks of 2330 (weekly contest) and 3668 (bi-weekly contest).
-          </li>
-          <li>
-            <strong>KIIT University Entrance Exam:</strong> AIR 1644 (top 1.6%) among 100,000+ applicants.
-          </li>
-        </ul>
-      </section>
-
-      <section>
-        <h2>Certifications</h2>
+        <h2>Honours &amp; Certifications</h2>
         <div class="cert-row">
-          <span>• <strong>CS50x: Introduction to Computer Science</strong></span>
-          <span>Harvard | 100%, 20 projects</span>
+          <span>• <strong>CodeKaze 2024:</strong> AIR 650 / 200,000+ (Top 0.3%) · <strong>Hack-a-Bot 2024:</strong> 3rd Place · <strong>KIITEE:</strong> AIR 1644 (Top 1.6%)</span>
         </div>
         <div class="cert-row">
-          <span>• <strong>CS50AI: Introduction to Artificial Intelligence</strong></span>
-          <span>Harvard | 92.5%, 10 projects</span>
+          <span>• <strong>LeetCode (@IncinerateX):</strong> Global #2330 Weekly &amp; #3668 Bi-Weekly</span>
         </div>
         <div class="cert-row">
-          <span>• <strong>IBM DevOps and Software Engineering Professional Certificate</strong></span>
-          <span>IBM</span>
+          <span>• <strong>Harvard CS50x</strong> (100%, 20 projects) · <strong>Harvard CS50AI</strong> (92.5%, 10 projects) · <strong>IBM DevOps &amp; Software Engineering Pro</strong></span>
         </div>
       </section>
     </article>
