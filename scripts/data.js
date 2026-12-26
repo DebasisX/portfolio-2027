@@ -9,7 +9,7 @@ export const PROFILE = {
   handle: "DebasisX",
   edition: "EDITION 2026",
   headerSubtitle: "CS Engineer · C++ & AI Runtime",
-  headlineRole: "CS Engineer, C++ AI Runtime Architect, & Scientific Mind.",
+  headlineRole: "CS Engineer, C++ AI Runtime Architect, & a Scientific Polymath.",
   role: "C++ Performance Engineer (AI Runtime)",
   company: "Ziroh Labs · Kompact AI",
   education: "B.Tech CSE · KIIT University (2022–2026) · CGPA 8.38/10",
