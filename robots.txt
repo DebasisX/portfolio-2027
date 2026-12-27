@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://debasis-sikdar.vercel.app/sitemap.xml

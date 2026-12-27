@@ -74,7 +74,7 @@ syncNavSpy();
    ========================================================================== */
 const flagshipGrid = $("#flagship-grid");
 
-if (flagshipGrid) {
+if (flagshipGrid && flagshipGrid.children.length === 0) {
   flagshipGrid.innerHTML = FLAGSHIP_DOSSIERS.map(
     (item) => `
       <article class="flagship-plate">
@@ -236,7 +236,9 @@ workTabs.forEach((tab, idx) => {
   });
 });
 
-renderProjects("all");
+if (workGrid && workGrid.children.length === 0) {
+  renderProjects("all");
+}
 
 /* ==========================================================================
    4. SLIDE-OVER TECHNICAL DOSSIER DRAWER
@@ -345,7 +347,7 @@ window.addEventListener("keydown", (e) => {
    5. BAND 5 & 6: EXPERIENCE, CAPABILITIES, HONOURS & CERTIFICATIONS
    ========================================================================== */
 const expList = $("#experience-list");
-if (expList) {
+if (expList && expList.children.length === 0) {
   expList.innerHTML = EXPERIENCE.map(
     (item) => `
       <article class="exp-row">
@@ -369,7 +371,7 @@ if (expList) {
 }
 
 const capTable = $("#capabilities-table");
-if (capTable) {
+if (capTable && capTable.children.length === 0) {
   capTable.innerHTML = CAPABILITIES.map(
     (c) => `
       <div class="cap-row">
@@ -381,7 +383,7 @@ if (capTable) {
 }
 
 const achGrid = $("#achievements-grid");
-if (achGrid) {
+if (achGrid && achGrid.children.length === 0) {
   achGrid.innerHTML = ACHIEVEMENTS.map(
     (a) => `
       <article class="ach-card">
@@ -397,7 +399,7 @@ if (achGrid) {
 }
 
 const certsList = $("#certs-list");
-if (certsList) {
+if (certsList && certsList.children.length === 0) {
   certsList.innerHTML = CERTIFICATIONS.map(
     (c) => `
       <div class="cert-row">
