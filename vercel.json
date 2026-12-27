@@ -3,8 +3,14 @@
   "version": 2,
   "buildCommand": "",
   "outputDirectory": ".",
-  "cleanUrls": true,
+  "cleanUrls": false,
   "trailingSlash": false,
+  "rewrites": [
+    {
+      "source": "/resume",
+      "destination": "/resume.html"
+    }
+  ],
   "headers": [
     {
       "source": "/assets/(.*)",
